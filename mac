@@ -1,0 +1,58 @@
+#!/bin/zsh
+# Installe le programme d'allumage et d'extinction du Mac (à lancer avec : curl -fsSL <lien> | sudo zsh)
+set -e
+if [[ $EUID -ne 0 ]]; then echo "Lance ce script avec sudo."; exit 1; fi
+SCRIPT=/usr/local/bin/planning-mac.sh
+PLIST=/Library/LaunchDaemons/local.planning-mac.plist
+mkdir -p /usr/local/bin
+
+cat > "$SCRIPT" <<'FIN_SCRIPT'
+#!/bin/zsh
+# Planning du Mac. 1=lundi … 7=dimanche. Chaque couple « heure action » : on = allumer, off = éteindre, dodo = veille.
+# Pour changer les heures : modifie les lignes PLAN ci-dessous, puis relance : sudo /usr/local/bin/planning-mac.sh
+typeset -A PLAN
+PLAN[1]="06:45 on  07:45 off  16:00 on  22:30 off"
+PLAN[2]="05:45 on  06:45 off  19:00 on  22:30 off"
+PLAN[3]="05:45 on  06:45 off  18:00 on  22:30 off"
+PLAN[4]="07:15 on  08:15 off  19:00 on  22:30 off"
+PLAN[5]="05:45 on  06:45 off  17:00 on"
+PLAN[6]="00:30 off  08:30 on"
+PLAN[7]="00:30 off  08:30 on  22:30 off"
+fmt() { date -j -f %s "$1" '+%m/%d/%y %H:%M:%S'; }
+maintenant=$(date +%s)
+/usr/bin/pmset schedule cancelall
+for d in 0 1 2 3 4 5 6 7; do
+  jour=$(date -v+${d}d +%u); dj=$(date -v+${d}d +%m/%d/%y)
+  set -- ${=PLAN[$jour]}
+  while (( $# >= 2 )); do
+    h=$1; action=$2; shift 2
+    t=$(date -j -f "%m/%d/%y %H:%M" "$dj $h" +%s)
+    case $action in
+      on)   (( t > maintenant + 120 )) && /usr/bin/pmset schedule wakeorpoweron "$(fmt $t)" ;;
+      dodo) (( t > maintenant + 120 )) && /usr/bin/pmset schedule sleep "$(fmt $t)" ;;
+      off)  if (( t > maintenant + 600 )); then
+              /usr/bin/pmset schedule wake "$(fmt $((t - 300)))"
+              /usr/bin/pmset schedule shutdown "$(fmt $t)"
+            fi ;;
+    esac
+  done
+done
+FIN_SCRIPT
+chmod 755 "$SCRIPT"
+
+cat > "$PLIST" <<'FIN_PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>local.planning-mac</string>
+<key>ProgramArguments</key><array><string>/usr/local/bin/planning-mac.sh</string></array>
+<key>RunAtLoad</key><true/>
+<key>StartInterval</key><integer>3600</integer>
+</dict></plist>
+FIN_PLIST
+chown root:wheel "$PLIST"; chmod 644 "$PLIST"
+
+launchctl bootout system "$PLIST" 2>/dev/null || true
+launchctl bootstrap system "$PLIST"
+"$SCRIPT"
+echo; echo "Programme enregistré :"; pmset -g sched
