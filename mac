@@ -54,5 +54,5 @@ chown root:wheel "$PLIST"; chmod 644 "$PLIST"
 
 launchctl bootout system "$PLIST" 2>/dev/null || true
 launchctl bootstrap system "$PLIST"
-"$SCRIPT"
+sleep 8   # le lancement automatique (RunAtLoad) programme déjà les 7 jours : on ne le relance pas à la main, sinon les événements sont créés en double
 echo; echo "Programme enregistré :"; pmset -g sched
