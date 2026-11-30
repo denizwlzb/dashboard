@@ -116,69 +116,70 @@ body{font-family:var(--txt);color:var(--ink);-webkit-font-smoothing:antialiased;
 .wi{display:block;width:100%;height:100%}
 #hrs svg.ch{position:absolute;left:0;top:58px;width:100%;height:240px;overflow:visible}
 
-/* ───── Lecture en cours ───── */
-#cov{left:784px;top:416px;width:296px;height:296px;background:rgba(245,245,245,.05)}
-#cv{position:absolute;left:0;top:0;width:100%;height:100%;background:center/cover;filter:grayscale(1) contrast(1.08)}
-#cov .k{position:absolute;width:26px;height:26px;border:0 solid var(--acc)}
-#cov .k1{left:-12px;top:-12px;border-top-width:3px;border-left-width:3px}
-#cov .k2{right:-12px;top:-12px;border-top-width:3px;border-right-width:3px}
-#cov .k3{left:-12px;bottom:-12px;border-bottom-width:3px;border-left-width:3px}
-#cov .k4{right:-12px;bottom:-12px;border-bottom-width:3px;border-right-width:3px}
-#pT{left:784px;top:736px;width:296px;height:3px;background:var(--faint)}
-#pF{position:absolute;left:0;top:0;height:100%;width:0;background:var(--acc)}
-#pC{left:784px;top:748px;font-size:17px}
-#pD{left:880px;top:748px;width:200px;text-align:right;font-size:17px}
-#npL{left:1124px;top:418px}
+/* ───── Agenda et rappels ───── */
+#calL{left:784px;top:416px}
+#remL{left:calc(var(--Bx)*1px);top:416px}
+#calB{left:784px;top:450px;width:calc(var(--A)*1px);height:326px;overflow:hidden}
+#remB{left:calc(var(--Bx)*1px);top:450px;width:calc(var(--Bw)*1px);height:326px;overflow:hidden}
+.dh{font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;height:34px;line-height:34px}
+.ev{display:flex;align-items:center;height:54px;border-top:1px solid var(--line)}
+.dh+.ev{border-top:0}
+.ev .t{flex:none;width:132px;font-family:var(--mono);font-size:18px;color:var(--dim);white-space:nowrap}
+.ev .n{flex:1;min-width:0;font-weight:600;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
+.ev.now .t{color:#fff}
+.ev.now::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;margin-right:12px;margin-left:-20px}
+.vide{font-size:26px;color:var(--dim);padding-top:14px}
+.rm{display:flex;align-items:center;height:54px;border-top:1px solid var(--line)}
+.rm:first-child{border-top:0}
+.rm i{flex:none;width:20px;height:20px;border:2px solid rgba(245,245,245,.5);border-radius:6px;margin-right:16px}
+.rm span{flex:1;min-width:0;font-weight:500;font-size:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.015em}
+.more{font-family:var(--mono);font-size:17px;letter-spacing:.14em;color:var(--dim);padding-top:12px;text-transform:uppercase}
+
+/* ───── Salle (compacte, mêmes tailles de texte) : trois barres qui sortent du sol + message ───── */
+#gLbl{left:784px;top:808px}
+#gymB{left:784px;top:836px;width:248px;height:180px;display:flex;align-items:flex-end}
+#gymB i{display:block;width:72px;margin-right:16px;height:18%;background:rgba(245,245,245,.14);transition:height 1.2s cubic-bezier(.2,1.3,.4,1),background .6s}
+#gymB i.on{height:100%;background:var(--acc);box-shadow:0 0 40px rgba(255,255,255,.6)}
+#gymM{left:1062px;top:836px;width:calc(var(--A)*1px - 278px)}
+#gymM div{margin-bottom:12px;white-space:normal}
+#gymM .a1{font-family:var(--txt);font-weight:600;font-size:30px;line-height:1.15;color:var(--ink);text-transform:none;letter-spacing:-.015em}
+#gymM .mono{font-size:17px;line-height:1.5}
+
+/* ───── Spotify (petit) : pochette, titre, artiste qui défilent, progression, ligne de paroles ───── */
+#npL{left:calc(var(--Bx)*1px);top:810px}
 #npL i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--acc);margin-right:12px;box-shadow:0 0 14px rgba(255,255,255,.95);animation:batt 1.8s ease-in-out infinite}
 @keyframes batt{50%{opacity:.35}}
 .paused #npL i{animation:none;background:var(--dim);box-shadow:none}
-#tW{left:1124px;top:446px;width:calc(var(--W)*1px - 1188px);height:104px;overflow:hidden;white-space:nowrap}
-#tT{display:inline-block;font-family:var(--disp);font-weight:800;font-size:98px;line-height:1.06;text-transform:uppercase;letter-spacing:-.005em}
-#aW{left:1124px;top:552px;width:calc(var(--W)*1px - 1188px);height:48px;overflow:hidden;white-space:nowrap}
-#aT{display:inline-block;font-weight:500;font-size:35px;line-height:1.35;color:var(--dim)}
+#cov{left:calc(var(--Bx)*1px);top:842px;width:150px;height:150px;background:rgba(245,245,245,.05)}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;background:center/cover;filter:grayscale(1) contrast(1.08)}
+#cov .k{position:absolute;width:20px;height:20px;border:0 solid var(--acc)}
+#cov .k1{left:-8px;top:-8px;border-top-width:3px;border-left-width:3px}
+#cov .k2{right:-8px;top:-8px;border-top-width:3px;border-right-width:3px}
+#cov .k3{left:-8px;bottom:-8px;border-bottom-width:3px;border-left-width:3px}
+#cov .k4{right:-8px;bottom:-8px;border-bottom-width:3px;border-right-width:3px}
+#tW{left:calc(var(--Bx)*1px + 174px);top:838px;width:calc(var(--Bw)*1px - 174px);height:58px;overflow:hidden;white-space:nowrap}
+#tT{display:inline-block;font-family:var(--disp);font-weight:800;font-size:54px;line-height:1.06;text-transform:uppercase}
+#aW{left:calc(var(--Bx)*1px + 174px);top:900px;width:calc(var(--Bw)*1px - 174px);height:36px;overflow:hidden;white-space:nowrap}
+#aT{display:inline-block;font-weight:500;font-size:26px;line-height:1.35;color:var(--dim)}
 .defile{animation:defile var(--t,8s) linear infinite alternate}
 @keyframes defile{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--d))}}
 .paused #tT,.paused #aT{animation-play-state:paused}
-#ly1{left:1124px;top:622px;width:calc(var(--W)*1px - 1188px);height:116px;overflow:hidden;font-weight:600;font-size:50px;line-height:1.14;letter-spacing:-.02em}
-#ly2{left:1124px;top:744px;width:calc(var(--W)*1px - 1188px);height:38px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500;font-size:30px;line-height:1.25;color:rgba(245,245,245,.34)}
+#pT{left:calc(var(--Bx)*1px + 174px);top:956px;width:calc(var(--Bw)*1px - 174px);height:3px;background:var(--faint)}
+#pF{position:absolute;left:0;top:0;height:100%;width:0;background:var(--acc)}
+#pC{left:calc(var(--Bx)*1px + 174px);top:966px;font-size:15px}
+#pD{left:calc(var(--Bx)*1px + 174px);top:966px;width:calc(var(--Bw)*1px - 174px);text-align:right;font-size:15px}
+#ly1{left:calc(var(--Bx)*1px);top:994px;width:calc(var(--Bw)*1px);height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.01em}
+#ly2{display:none}
 #ly1.in{animation:sub .55s cubic-bezier(.2,.8,.2,1) both}
-@keyframes sub{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-#lyS{left:1124px;top:626px}
-/* Veille de la lecture : cadran de focus (rythme 25 min de travail / 5 min de pause, calé sur l'horloge) et frise de la journée */
-#focus{display:none;position:absolute;left:0;top:0;width:100%;height:100%}
-.idle #focus{display:block}
-#focus text{font-family:var(--disp)}
-#fT{font-weight:800;font-size:92px;fill:#f5f5f5;letter-spacing:-.01em}
-#fL{font-family:var(--mono)!important;font-size:17px;letter-spacing:.34em;fill:rgba(245,245,245,.6)}
-#fTicks line{stroke:rgba(245,245,245,.28);stroke-width:1.6}
-#fTicks line.now{stroke:#fff;stroke-width:3.4;filter:drop-shadow(0 0 6px #fff)}
-#fTrack{fill:none;stroke:rgba(245,245,245,.12);stroke-width:6}
-#fArc{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .9s linear;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
-#fDot{fill:#fff;filter:drop-shadow(0 0 10px #fff)}
-#tl{display:none;left:1124px;top:736px;width:calc(var(--W)*1px - 1188px);height:46px}
-.idle #tl{display:block}
-#tl .tb{display:flex;height:12px}
-#tl .tb i{flex:1;display:flex;margin-right:3px;height:12px}
-#tl .tb b{display:block;width:80%;background:rgba(245,245,245,.16)}
-#tl .tb u{display:block;width:16%;margin-left:2px;background:rgba(245,245,245,.08)}
-#tl .tb i.past b{background:#fff;opacity:.9}
-#tl .tb i.past u{background:rgba(255,255,255,.4)}
-#tl .tb i.now b{background:#fff;box-shadow:0 0 14px rgba(255,255,255,.7);animation:batt 1.8s ease-in-out infinite}
-#tl .tlab{position:relative;height:24px;margin-top:6px}
-#tl .tlab span{position:absolute;top:0;font-family:var(--mono);font-size:15px;letter-spacing:.1em;color:var(--dim)}
+@keyframes sub{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#lyS{left:calc(var(--Bx)*1px);top:996px;font-size:14px}
+/* sans musique : seule une onde discrète reste, pour ne pas laisser de vide */
+#wave{display:none;left:calc(var(--Bx)*1px);top:858px;width:calc(var(--Bw)*1px);height:110px;align-items:center}
+.idle #wave{display:flex}
+#wave i{flex:none;display:block;width:5px;height:100%;margin-right:7.2px;background:rgba(255,255,255,.7);transform:scaleY(.08);animation:eq 3s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.06)}to{transform:scaleY(var(--m,.8))}}
+.idle #cov,.idle #tW,.idle #aW,.idle #pT,.idle #pC,.idle #pD,.idle #ly1,.idle #lyS{display:none}
 #hintFs{left:calc(var(--W)*1px - 664px);width:600px;top:1038px;text-align:right;font-size:16px;opacity:.7}
-
-
-/* ───── Salle : trois barres qui sortent du sol ───── */
-#gLbl{left:784px;top:818px}
-#gymN{left:776px;top:852px;font-family:var(--disp);font-weight:800;font-size:150px;line-height:.8;letter-spacing:-.02em;white-space:nowrap}
-#gymB{left:1010px;top:830px;width:248px;height:186px;display:flex;align-items:flex-end}
-#gymB i{display:block;width:72px;margin-right:16px;height:18%;background:rgba(245,245,245,.14);transition:height 1.2s cubic-bezier(.2,1.3,.4,1),background .6s}
-#gymB i.on{height:100%;background:var(--acc);box-shadow:0 0 40px rgba(255,255,255,.6)}
-#gymM{left:calc(var(--W)*1px - 394px);top:834px;width:330px}
-#gymM div{margin-bottom:16px;white-space:normal}
-#gymM .a1{font-family:var(--txt);font-weight:600;font-size:30px;line-height:1.15;color:var(--ink);text-transform:none;letter-spacing:-.015em}
-#gymM .mono{font-size:17px;line-height:1.5}
 
 /* ───── Alarme de refroidissement ───── */
 #alarme{left:0;top:0;width:calc(var(--W)*1px);height:1080px;z-index:50;background:#000;display:none;align-items:center;justify-content:center;text-align:center}
@@ -221,21 +222,27 @@ body{font-family:var(--txt);color:var(--ink);-webkit-font-smoothing:antialiased;
   <div id="wxHL" class="mono"></div><div id="wxSun" class="mono"></div>
   <div id="hrs"></div>
 
-  <!-- droite : lecture en cours -->
-  <div id="cov"><div id="cv"></div><svg id="focus" viewBox="0 0 300 300" aria-hidden="true"><circle id="fTrack" cx="150" cy="150" r="118"/><circle id="fArc" cx="150" cy="150" r="118" pathLength="100" transform="rotate(-90 150 150)"/><g id="fTicks"></g><circle id="fDot" r="7" cx="150" cy="32"/><text id="fT" x="150" y="170" text-anchor="middle">--:--</text><text id="fL" x="150" y="204" text-anchor="middle">FOCUS</text></svg><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i></div>
-  <div id="pT"><div id="pF"></div></div><div id="pC" class="mono">0:00</div><div id="pD" class="mono">0:00</div>
-  <div id="npL" class="mono"><i></i><span id="npDev">Rien en lecture</span></div>
-  <div id="tW"><span id="tT">Rien en lecture</span></div>
-  <div id="aW"><span id="aT"></span></div>
-  <div id="tl"></div><div id="ly1"></div><div id="ly2"></div><div id="lyS" class="mono"></div>
+  <!-- droite : agenda et rappels -->
+  <div class="vl" style="left:calc(var(--Bx)*1px - 12px);top:416px;height:600px"></div>
+  <div id="calL" class="mono">Agenda</div><div id="calB"></div>
+  <div id="remL" class="mono">Rappels</div><div id="remB"></div>
 
-  <!-- droite : salle -->
+  <!-- droite : salle (compacte) -->
   <div class="hl" style="left:784px;top:1016px;width:calc(var(--W)*1px - 848px)"></div>
-  <div id="gLbl" class="mono">Salle</div><div id="gymN">-/-</div><div id="gymB"></div><div id="gymM"></div>
+  <div id="gLbl" class="mono">Salle</div><div id="gymB"></div><div id="gymM"></div>
+
+  <!-- droite : Spotify (petit, car peu utilisé) -->
+  <div id="npL" class="mono"><i></i><span id="npDev">Spotify · en attente</span></div>
+  <div id="cov"><div id="cv"></div><i class="k k1"></i><i class="k k2"></i><i class="k k3"></i><i class="k k4"></i></div>
+  <div id="tW"><span id="tT"></span></div><div id="aW"><span id="aT"></span></div>
+  <div id="pT"><div id="pF"></div></div><div id="pC" class="mono">0:00</div><div id="pD" class="mono">0:00</div>
+  <div id="ly1"></div><div id="ly2"></div><div id="lyS" class="mono"></div>
+  <div id="wave"></div>
 
   <div id="hintFs" class="mono">OK · Entrée : plein écran</div>
   <div id="alarme"><div><b>Pièce<br>refroidie</b><span class="mono">Tu peux la retirer du plateau</span></div></div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
 <script>
 function afficherErreur(m){ let b = document.getElementById("erreur"); if (!b){ b = document.createElement("div"); b.id = "erreur"; b.onclick = () => { b.remove(); }; document.body.appendChild(b); } b.textContent = "Erreur : " + m; }
 addEventListener("error", e => afficherErreur(e.message || "inconnue"));
@@ -254,8 +261,11 @@ function ajuster(){
   const W = Math.max(1728, Math.min(2600, Math.round(innerWidth / innerHeight * 1080)));
   const s = Math.min(innerWidth / W, innerHeight / 1080), st = $("stage");
   st.style.width = W + "px"; st.style.setProperty("--W", W);
+  const R = W - 848, A = Math.round(R * .56), Bw = R - A - 24, Bx = 784 + A + 24;   // deux colonnes : agenda / rappels
+  st.style.setProperty("--A", A); st.style.setProperty("--Bw", Bw); st.style.setProperty("--Bx", Bx);
   st.style.transform = "translate(" + ((innerWidth - W * s) / 2) + "px," + ((innerHeight - 1080 * s) / 2) + "px) scale(" + s + ")";
   if (lastWx) renderWx(lastWx);
+  construireOnde();
 }
 addEventListener("resize", ajuster); ajuster();
 
@@ -295,36 +305,6 @@ function majSemaine(d){
     return '<div class="wk' + (x.toDateString() === j ? " now" : "") + (x < auj0 ? " past" : "") + '"><small>' + N[i] + '</small><b>' + x.getDate() + '</b>' + (salleJours[i] ? '<i class="dot"></i>' : "") + '</div>';
   }).join("");
 }
-/* ───── Veille de la lecture : rythme de travail 25 min / 5 min calé sur l'horloge (rien à appuyer) ───── */
-const JOURNEE = { debut: 8, fin: 22 };   // plage de la frise : de 8 h à 22 h
-const TIPS_F = ["Une seule tâche à la fois.", "Téléphone en silencieux.", "Respire, puis continue.", "Concentre-toi sur la prochaine étape.", "Pas de nouvel onglet.", "Ça avance, continue."];
-const TIPS_P = ["Regarde au loin pendant 20 secondes.", "Lève-toi et étire-toi.", "Bois un grand verre d’eau.", "Ferme les yeux 30 secondes.", "Marche quelques pas.", "Relâche les épaules."];
-(function(){ let s = ""; for (let k = 0; k < 60; k++){ const a = k * Math.PI / 30, r1 = k % 5 === 0 ? 132 : 140, r2 = 148; s += '<line x1="' + (150 + Math.sin(a) * r1).toFixed(1) + '" y1="' + (150 - Math.cos(a) * r1).toFixed(1) + '" x2="' + (150 + Math.sin(a) * r2).toFixed(1) + '" y2="' + (150 - Math.cos(a) * r2).toFixed(1) + '"/>'; } $("fTicks").innerHTML = s; })();
-var focusBloc = -2, tipCle = "";
-function majFocus(){
-  if (!$("stage").classList.contains("idle")) return;
-  const d = new Date(), h = d.getHours(), mi = d.getMinutes(), s = d.getSeconds();
-  const t = (mi % 30) * 60 + s, focus = t < 1500, dur = focus ? 1500 : 300, ecoule = focus ? t : t - 1500, reste = dur - ecoule, p = ecoule / dur;
-  const fin = new Date(d.getTime() + reste * 1000), hf = pad(fin.getHours()) + ":" + pad(fin.getMinutes());
-  $("fArc").style.strokeDasharray = (p * 100) + " 100";
-  const a = p * 2 * Math.PI; $("fDot").setAttribute("cx", (150 + Math.sin(a) * 118).toFixed(1)); $("fDot").setAttribute("cy", (150 - Math.cos(a) * 118).toFixed(1));
-  $("fT").textContent = fmtT(reste * 1000); $("fL").textContent = focus ? "FOCUS" : "PAUSE";
-  const tk = $("fTicks").children; for (let k = 0; k < 60; k++) tk[k].setAttribute("class", k === s ? "now" : "");
-  const minJ = h * 60 + mi - JOURNEE.debut * 60, total = (JOURNEE.fin - JOURNEE.debut) * 2, bloc = Math.floor(minJ / 30), dans = minJ >= 0 && bloc < total;
-  texteDefilant("tT", focus ? "Focus" : "Pause");
-  texteDefilant("aT", (focus ? "Pause à " : "Reprise à ") + hf + (dans ? " · bloc " + (bloc + 1) + "/" + total : ""));
-  $("npDev").textContent = "Bureau · en attente de musique";
-  $("pF").style.width = (p * 100) + "%"; $("pC").textContent = fmtT(ecoule * 1000); $("pD").textContent = fmtT(dur * 1000);
-  const cle = Math.floor(d.getTime() / 60000) + (focus ? "f" : "p");
-  if (cle !== tipCle){ tipCle = cle; const L = focus ? TIPS_F : TIPS_P, e = $("ly1"); e.textContent = L[Math.floor(d.getTime() / 60000) % L.length]; e.classList.remove("in"); void e.offsetWidth; e.classList.add("in"); $("ly2").textContent = ""; }
-  const bk = minJ < 0 ? -1 : Math.min(bloc, total);
-  if (bk !== focusBloc){
-    focusBloc = bk; let lab = "";
-    for (let hh = JOURNEE.debut; hh <= JOURNEE.fin; hh += 4) lab += '<span style="left:' + ((hh - JOURNEE.debut) * 2 / total * 100).toFixed(2) + '%">' + pad(hh) + 'H</span>';
-    $("tl").innerHTML = '<div class="tb">' + Array.from({ length: total }, (_, k) => '<i class="' + (k < bk ? "past" : k === bk ? "now" : "fut") + '"><b></b><u></u></i>').join("") + '</div><div class="tlab">' + lab + '</div>';
-  }
-}
-
 function tick(){
   const d = new Date(), s = d.getSeconds();
   chiffres("hh", pad(d.getHours())); chiffres("mm", pad(d.getMinutes()));
@@ -332,7 +312,6 @@ function tick(){
   const t = $("ruler").children; for (let k = 0; k < 60; k++) t[k].className = (k % 5 === 0 ? "m " : "") + (k === s ? "now" : k < s ? "past" : "");
   $("dateTxt").textContent = JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()] + " · SEM. " + numSemaine(d);
   majSemaine(d);
-  majFocus();
 }
 tick(); setInterval(tick, 1000);
 
@@ -397,7 +376,7 @@ loadWx(); setInterval(loadWx, 600000);
 /* ───── Salle ───── */
 function renderGym(g){
   salleJours = g.jours || []; semaineJour = ""; majSemaine(new Date());
-  $("gymN").textContent = g.count + "/" + g.objectif;
+  $("gLbl").textContent = "Salle · " + g.count + "/" + g.objectif;
   $("gymB").innerHTML = Array.from({ length: g.objectif }, (_, i) => '<i class="' + (i < g.count ? "on" : "") + '"></i>').join("");
   const reste = g.objectif - g.count, dispo = 6 - g.today + (g.jours[g.today] ? 0 : 1);
   const msg = reste <= 0 ? "Objectif atteint" : dispo < reste ? "Objectif difficile cette semaine" : dispo === reste ? "Chaque jour compte : il faut y aller" : "Plus que " + reste + " séance" + (reste > 1 ? "s" : "") + " cette semaine";
@@ -407,6 +386,84 @@ function renderGym(g){
 }
 async function loadGym(){ try { const g = await (await fetch(CFG.wk + "/salle")).json(); if (g && typeof g.objectif === "number" && Array.isArray(g.jours)) renderGym(g); } catch(e){} }
 loadGym(); setInterval(loadGym, 120000);
+
+/* ───── Agenda (calendriers iCloud lus par le Worker) et rappels iOS ───── */
+let events = [], calErr = false, rappels = null, remErr = false;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function expandICS(txt, from, to){
+  const out = [], comp = new ICAL.Component(ICAL.parse(txt));
+  comp.getAllSubcomponents("vtimezone").forEach(tz => { try { ICAL.TimezoneService.register(tz); } catch(_){} });
+  const masters = new Map(), exc = [];
+  comp.getAllSubcomponents("vevent").forEach(v => { const e = new ICAL.Event(v); if (e.isRecurrenceException()) exc.push(e); else masters.set(e.uid, e); });
+  exc.forEach(x => { const m = masters.get(x.uid); if (m) m.relateException(x); });
+  const skipBefore = new Date(+from - 2 * 864e5);
+  masters.forEach(e => {
+    const titre = e.summary || "Sans titre";
+    if (e.isRecurring()){
+      const it = e.iterator(); let next, n = 0;
+      while ((next = it.next()) && n++ < 20000){
+        const sd = next.toJSDate();
+        if (sd > to) break;
+        if (sd < skipBefore) continue;
+        const d = e.getOccurrenceDetails(next), s = d.startDate.toJSDate(), en = d.endDate.toJSDate();
+        if (en >= from && s <= to) out.push({ n: d.item.summary || titre, s, e: en });
+      }
+    } else {
+      const s = e.startDate.toJSDate(), en = e.endDate ? e.endDate.toJSDate() : s;
+      if (en >= from && s <= to) out.push({ n: titre, s, e: en });
+    }
+  });
+  return out;
+}
+async function loadCal(){
+  const from = new Date(Date.now() - 864e5), to = new Date(Date.now() + 30 * 864e5);
+  try {
+    if (typeof ICAL === "undefined") throw new Error("bibliothèque de calendrier absente");
+    const res = await fetch(CFG.wk + "/");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const cals = await res.json(), merged = [];
+    cals.forEach(txt => { try { merged.push.apply(merged, expandICS(txt, from, to)); } catch(e){ console.warn("Calendrier ignoré :", e); } });
+    const vus = new Set(); events = merged.filter(e => { const k = e.n + "|" + e.s.getTime(); if (vus.has(k)) return false; vus.add(k); return true; });
+    calErr = false;
+  } catch(e){ console.warn("Calendrier indisponible :", e); calErr = true; }
+  events.sort((a, b) => a.s - b.s); renderCal();
+}
+function renderCal(){
+  const now = new Date(), sod = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const hm = d => pad(d.getHours()) + ":" + pad(d.getMinutes());
+  const jours = new Map();
+  events.filter(e => e.e > now).forEach(e => { const j = new Date(Math.max(+e.s, +sod)), k = new Date(j.getFullYear(), j.getMonth(), j.getDate()).getTime(); if (!jours.has(k)) jours.set(k, []); jours.get(k).push(e); });
+  const cles = Array.from(jours.keys()).sort((a, b) => a - b);
+  let html = "", budget = 326;
+  for (const k of cles){
+    if (budget < 88) break;
+    const diff = Math.round((k - sod.getTime()) / 864e5);
+    html += '<div class="dh">' + (diff === 0 ? "Aujourd’hui" : diff === 1 ? "Demain" : new Date(k).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" })) + '</div>'; budget -= 34;
+    for (const e of jours.get(k)){
+      if (budget < 54) break;
+      const toute = e.e - e.s >= 864e5 - 36e5 && e.s.getHours() === 0 && e.s.getMinutes() === 0, enCours = e.s <= now;
+      html += '<div class="ev' + (enCours && !toute ? " now" : "") + '"><span class="t">' + (toute ? "Journée" : enCours ? "En cours" : hm(e.s)) + '</span><span class="n">' + esc(e.n) + '</span></div>'; budget -= 54;
+    }
+  }
+  $("calB").innerHTML = html || '<div class="vide">' + (calErr ? "Calendrier indisponible…" : "Rien de prévu prochainement.") + '</div>';
+}
+function renderRem(){
+  if (rappels === null){ $("remB").innerHTML = '<div class="vide">' + (remErr ? "Rappels non connectés" : "Chargement…") + '</div>'; return; }
+  $("remL").textContent = "Rappels" + (rappels.length ? " · " + rappels.length : "");
+  const vus = rappels.slice(0, 5);
+  $("remB").innerHTML = rappels.length ? vus.map(r => '<div class="rm"><i></i><span>' + esc(r) + '</span></div>').join("") + (rappels.length > 5 ? '<div class="more">+ ' + (rappels.length - 5) + ' autre' + (rappels.length - 5 > 1 ? "s" : "") + '</div>' : "") : '<div class="vide">Tout est fait.</div>';
+}
+async function loadRem(){
+  try {
+    const res = await fetch(CFG.wk + "/rappels");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const l = await res.json();
+    if (!Array.isArray(l) || l.some(x => typeof x !== "string" || x.indexOf("BEGIN:VCALENDAR") === 0)) throw new Error("réponse inattendue");
+    remErr = false; if (JSON.stringify(l) !== JSON.stringify(rappels)){ rappels = l; renderRem(); }
+  } catch(e){ console.warn("Rappels indisponibles :", e); remErr = true; if (rappels === null) renderRem(); }
+}
+renderCal(); renderRem(); loadCal(); loadRem();
+setInterval(loadCal, 300000); setInterval(renderCal, 60000); setInterval(loadRem, 60000);
 
 /* ───── Lecture en cours + paroles en sous-titres ───── */
 let sp = null, spVu = 0, spBase = null, ambUrl = "";
@@ -442,6 +499,13 @@ function majParoles(){
   a.classList.remove("in"); void a.offsetWidth; a.classList.add("in");
 }
 
+/* Onde de veille : des barres qui respirent (animation CSS uniquement), leur nombre suit la largeur */
+function construireOnde(){
+  const w = $("wave").clientWidth || 448, n = Math.max(12, Math.floor(w / 12.2));
+  if ($("wave").dataset.n === String(n)) return; $("wave").dataset.n = String(n);
+  $("wave").innerHTML = Array.from({ length: n }, (_, k) => '<i style="--m:' + (.22 + .72 * Math.abs(Math.sin(k * .29) * Math.cos(k * .11))).toFixed(2) + ';animation-duration:' + (2.2 + (k * .53) % 2.4).toFixed(2) + 's;animation-delay:-' + ((k * .37) % 5).toFixed(2) + 's"></i>').join("");
+}
+construireOnde();
 function majMusique(){
   const m = musiqueActive(), st = $("stage");
   st.classList.toggle("paused", !!(m && !sp.is_playing)); st.classList.toggle("idle", !m);
@@ -453,7 +517,8 @@ function majMusique(){
     chargerParoles();
   } else {
     $("cv").style.backgroundImage = ""; ambiance("");
-    lyr = { cle: "", lignes: [], sync: false, idx: -2 }; $("lyS").textContent = ""; focusBloc = -2; tipCle = ""; majFocus();
+    lyr = { cle: "", lignes: [], sync: false, idx: -2 }; $("lyS").textContent = ""; $("ly1").textContent = ""; $("ly2").textContent = "";
+    $("npDev").textContent = "Spotify · en attente";
   }
 }
 function renderSpotify(d){
@@ -514,7 +579,7 @@ function pleinEcran(){
   } catch(_){}
 }
 addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " " || e.key === "f" || e.key === "F" || e.keyCode === 13) pleinEcran(); });
-addEventListener("click", pleinEcran);
+addEventListener("click", e => { if (e && e.target && e.target.closest && e.target.closest("#act-badge,#act-panel")) return; pleinEcran(); });   // le clic sur la pastille d'activité n'active pas le plein écran
 addEventListener("fullscreenchange", majHintFs); addEventListener("webkitfullscreenchange", majHintFs);
 setTimeout(() => { if (!estPlein()) $("hintFs").style.opacity = ".35"; }, 20000);
 try { navigator.wakeLock && navigator.wakeLock.request("screen").catch(() => {}); } catch(_){}
