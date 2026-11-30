@@ -1,0 +1,10 @@
+{
+  "name": "Dashboard Deniz · Télé",
+  "short_name": "Dashboard",
+  "start_url": "./tv.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#000000",
+  "theme_color": "#000000"
+}
