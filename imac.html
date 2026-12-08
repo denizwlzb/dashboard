@@ -1,0 +1,2022 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b6e7c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>test dashboard · rétro</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.9px) 0 0/24px 24px,#0b6e7c;font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;cursor:default}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1040px;-webkit-transform-origin:0 0;transform-origin:0 0}
+
+/* barre de menus façon Mac OS 8 */
+#menu{position:fixed;left:0;top:0;right:0;height:34px;background:#fbf7ea;border-bottom:3px solid #111;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;line-height:31px;letter-spacing:.08em;padding:0 14px;z-index:20;white-space:nowrap}
+#menu .rb{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:12px;border:2px solid #111;background:linear-gradient(180deg,#ff5c8a 0,#ff5c8a 17%,#ff9f1c 17%,#ff9f1c 34%,#ffe14d 34%,#ffe14d 50%,#9be53d 50%,#9be53d 67%,#1fb5cc 67%,#1fb5cc 84%,#9a7bff 84%,#9a7bff 100%)}
+#menu b{margin-right:26px}
+#menu .mi{margin-right:22px}
+#menuDate{position:absolute;right:16px;top:0}
+
+/* fenêtres Platinum, version moderne : coins nets, ombre dure, barres de titre en rayures colorées */
+.win{position:absolute;background:#d6d6d6;border:3px solid #111;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #9b9b9b,9px 9px 0 rgba(0,0,0,.38);animation:pop .5s ease-out both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+.tb{position:absolute;left:0;top:0;right:0;height:38px;border-bottom:3px solid #111}
+.c1{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#ffb3c9 2px,#ffb3c9 4px)}
+.c2{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#ffd29a 2px,#ffd29a 4px)}
+.c3{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#fff0a0 2px,#fff0a0 4px)}
+.c4{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#c8f09a 2px,#c8f09a 4px)}
+.c5{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#9fe3ee 2px,#9fe3ee 4px)}
+.c6{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#d4c4ff 2px,#d4c4ff 4px)}
+.ttl{position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);background:#d6d6d6;padding:3px 16px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:19px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.cl,.zm{position:absolute;top:7px;width:20px;height:20px;border:3px solid #111;background:#fff}
+.cl{left:10px}
+.zm{right:10px}
+.zm:after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border:2px solid #111}
+.bd{position:absolute;left:0;right:0;top:38px;bottom:0;padding:14px 18px;background:#fbf7ea;overflow:hidden}
+.mono{font-family:"Space Mono","Monaco","Courier New",monospace}
+
+/* horloge LED ambre sur fond noir, avec lignes de balayage */
+.bd.led{background:#150c03;padding:0}
+.bd.led:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.28) 3px,rgba(0,0,0,.28) 4px);pointer-events:none}
+#led{position:absolute;left:34px;top:18px}
+#ledS{position:absolute;right:30px;top:114px}
+#led svg,#ledS svg,#wxT svg{-webkit-filter:drop-shadow(0 0 7px rgba(255,176,0,.55));filter:drop-shadow(0 0 7px rgba(255,176,0,.55))}
+.pts{-webkit-animation:blink 1s steps(1) infinite;animation:blink 1s steps(1) infinite}
+@-webkit-keyframes blink{50%{opacity:.15}}
+@keyframes blink{50%{opacity:.15}}
+#dateTxt{position:absolute;left:34px;top:176px;color:#ffb000;font-weight:700;font-size:36px;text-transform:capitalize;line-height:44px}
+#hello{position:absolute;left:34px;top:224px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;color:rgba(255,176,0,.6);letter-spacing:.1em;text-transform:uppercase}
+
+/* semaine : petites pages de calendrier */
+#week{position:absolute;left:14px;right:14px;top:10px;bottom:10px}
+.wk{float:left;width:14.28%;height:100%;padding-right:8px;position:relative}
+.wk small,.wk b{display:block;border:3px solid #111}
+.wk small{height:30px;line-height:25px;text-align:center;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;letter-spacing:.08em;background:#ff5c8a;color:#fff;border-bottom:0}
+.wk b{height:calc(100% - 30px);background:#fff;text-align:center;font-weight:700;font-size:44px;line-height:70px}
+.wk .dot{position:absolute;right:16px;bottom:10px;width:14px;height:14px;background:#9be53d;border:2.5px solid #111}
+.wk.past{opacity:.45}
+.wk.now small{background:#111;color:#ffe14d}
+.wk.now b{background:#ffe14d}
+
+/* imprimante : barre de chargement épaisse */
+#bbNW{position:absolute;left:18px;top:10px;width:470px;height:46px;overflow:hidden;white-space:nowrap}
+#bbN{display:inline-block;font-weight:700;font-size:34px;line-height:46px}
+#bbP{position:absolute;right:18px;top:4px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:46px;line-height:56px;color:#111}
+#bbP.lbl{font-size:22px;line-height:56px}
+#bbTr{position:absolute;left:18px;right:18px;top:64px;height:30px;border:3px solid #111;background:#fff;padding:3px}
+#bbF{height:100%;width:0;background:repeating-linear-gradient(90deg,#ff5c8a 0,#ff5c8a 14px,rgba(255,92,138,0) 14px,rgba(255,92,138,0) 18px);-webkit-transition:width 1s linear;transition:width 1s linear}
+#bbE{position:absolute;left:18px;right:18px;top:102px;font-size:20px;font-weight:700;white-space:nowrap}
+#bbT{margin-left:16px;background:#111;color:#ffe14d;padding:0 8px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px}
+
+/* salle : barres comme des piles */
+#gymB{position:absolute;left:24px;bottom:0;width:270px;height:150px}
+#gymB i{float:left;display:block;width:76px;height:20%;margin:0 14px 0 0;margin-top:0;border:3px solid #111;border-bottom:0;background:#e5dfc8;-webkit-transition:height 1.2s,background .6s;transition:height 1.2s,background .6s;position:relative;top:130px}
+#gymB i.on{background:#9be53d}
+#gymM{position:absolute;left:320px;top:14px;right:16px}
+#gymM div{margin-bottom:10px}
+#gymM .a1{font-weight:700;font-size:30px;line-height:34px}
+#gymM .mono{font-size:17px;line-height:24px;text-transform:uppercase;color:#444}
+
+/* météo */
+#wxT{position:absolute;left:24px;top:10px}
+#wxIco{position:absolute;left:262px;top:14px;width:110px;height:110px}
+#wxIco svg{width:110px;height:110px;display:block}
+#wxC{position:absolute;left:24px;top:142px;font-weight:700;font-size:34px;line-height:40px;width:370px}
+#wxHL{position:absolute;left:24px;top:190px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:22px;font-weight:700}
+#wxSun{position:absolute;left:24px;top:224px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:17px;color:#555}
+#wxDiv{position:absolute;left:402px;top:14px;bottom:14px;width:0;border-left:3px dotted #111}
+#hrs{position:absolute;left:420px;top:4px;width:648px;height:250px}
+#hrs .ch{position:absolute;left:0;top:34px}
+.hi{position:absolute;top:0;width:34px;height:34px}
+.wi{display:block;width:34px;height:34px}
+
+/* agenda et rappels */
+#calB,#remB{position:absolute;left:10px;right:10px;top:10px;bottom:10px;overflow:hidden}
+.dh{height:28px;margin-top:6px;background:#111;color:#fbf7ea;padding:0 10px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;line-height:30px;letter-spacing:.1em;text-transform:uppercase}
+.ev{height:54px;border-bottom:2px dotted #8a8470;overflow:hidden;white-space:nowrap}
+.ev .t{display:inline-block;width:116px;vertical-align:middle;font-family:"Space Mono","Monaco","Courier New",monospace;font-weight:700;font-size:18px;line-height:54px;padding-left:6px}
+.ev .n{display:inline-block;vertical-align:middle;width:calc(100% - 124px);font-weight:700;font-size:28px;line-height:54px;overflow:hidden;text-overflow:ellipsis}
+.ev.now{background:#ffe14d}
+.vide{font-size:26px;color:#666;padding:16px 8px}
+.rm{height:54px;border-bottom:2px dotted #8a8470;overflow:hidden;white-space:nowrap}
+.rm i{display:inline-block;vertical-align:middle;width:22px;height:22px;border:3px solid #111;background:#fff;margin:0 16px 0 6px}
+.rm span{display:inline-block;vertical-align:middle;width:calc(100% - 60px);font-weight:700;font-size:28px;line-height:54px;overflow:hidden;text-overflow:ellipsis}
+.more{font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;letter-spacing:.1em;color:#555;padding:12px 8px;text-transform:uppercase}
+
+/* lecteur */
+#cov{position:absolute;left:16px;top:14px;width:124px;height:124px;border:3px solid #111;background:#e5dfc8;box-shadow:5px 5px 0 rgba(0,0,0,.3)}
+#cv{position:absolute;left:0;top:0;width:100%;height:100%;background:center/cover}
+#npL{position:absolute;left:162px;top:8px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;letter-spacing:.08em;color:#555;text-transform:uppercase;white-space:nowrap}
+#npL i{display:inline-block;width:10px;height:10px;background:#ff5c8a;border:2px solid #111;margin-right:8px;-webkit-animation:blink 1.4s steps(1) infinite;animation:blink 1.4s steps(1) infinite}
+.paused #npL i{-webkit-animation:none;animation:none;background:#bbb}
+#tW{position:absolute;left:162px;top:30px;width:516px;height:44px;overflow:hidden;white-space:nowrap}
+#tT{display:inline-block;font-weight:700;font-size:34px;line-height:44px}
+#aW{position:absolute;left:162px;top:76px;width:516px;height:32px;overflow:hidden;white-space:nowrap}
+#aT{display:inline-block;font-weight:500;font-size:24px;line-height:32px;color:#444}
+.defile{-webkit-animation:defile 8s linear infinite alternate;animation:defile 8s linear infinite alternate}
+@-webkit-keyframes defile{0%,12%{-webkit-transform:translateX(0)}88%,100%{-webkit-transform:translateX(-120px)}}
+@keyframes defile{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-120px)}}
+.paused #tT,.paused #aT{-webkit-animation-play-state:paused;animation-play-state:paused}
+#pT{position:absolute;left:162px;top:116px;width:516px;height:18px;border:3px solid #111;background:#fff;padding:2px}
+#pF{height:100%;width:0;background:repeating-linear-gradient(90deg,#1fb5cc 0,#1fb5cc 8px,rgba(31,181,204,0) 8px,rgba(31,181,204,0) 11px)}
+#pC,#pD{position:absolute;top:136px;font-size:13px;color:#555}
+#pC{left:162px}
+#pD{right:20px}
+#ly1{position:absolute;left:162px;top:148px;width:516px;height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700;font-size:19px;line-height:22px}
+#ly2{display:none}
+#lyS{position:absolute;left:162px;top:150px;font-size:12px;color:#777}
+#wave{display:none;position:absolute;left:16px;right:16px;top:38px;height:110px}
+#wave i{float:left;display:block;width:9px;height:100%;margin-right:6px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(.1);transform:scaleY(.1)}
+.idle #wave{display:block}
+.idle #cov,.idle #tW,.idle #aW,.idle #pT,.idle #pC,.idle #pD,.idle #ly1,.idle #lyS{display:none}
+.idle #npL{top:10px}
+#wave .e0{-webkit-animation:e0 1.9s ease-in-out infinite alternate;animation:e0 1.9s ease-in-out infinite alternate}
+#wave .e1{-webkit-animation:e1 1.5s ease-in-out infinite alternate;animation:e1 1.5s ease-in-out infinite alternate}
+#wave .e2{-webkit-animation:e2 2.3s ease-in-out infinite alternate;animation:e2 2.3s ease-in-out infinite alternate}
+#wave .e3{-webkit-animation:e3 1.7s ease-in-out infinite alternate;animation:e3 1.7s ease-in-out infinite alternate}
+@-webkit-keyframes e0{from{-webkit-transform:scaleY(.08)}to{-webkit-transform:scaleY(.4)}}
+@-webkit-keyframes e1{from{-webkit-transform:scaleY(.12)}to{-webkit-transform:scaleY(.7)}}
+@-webkit-keyframes e2{from{-webkit-transform:scaleY(.1)}to{-webkit-transform:scaleY(.95)}}
+@-webkit-keyframes e3{from{-webkit-transform:scaleY(.15)}to{-webkit-transform:scaleY(.55)}}
+@keyframes e0{from{transform:scaleY(.08)}to{transform:scaleY(.4)}}
+@keyframes e1{from{transform:scaleY(.12)}to{transform:scaleY(.7)}}
+@keyframes e2{from{transform:scaleY(.1)}to{transform:scaleY(.95)}}
+@keyframes e3{from{transform:scaleY(.15)}to{transform:scaleY(.55)}}
+
+/* icônes du bureau (décor) */
+.ico{position:absolute;width:150px;text-align:center;color:#fff;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;letter-spacing:.06em;text-shadow:2px 2px 0 #000}
+.ico svg{display:block;margin:0 auto 8px}
+
+/* alarme, erreur, indication plein écran */
+#alarme{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#111;display:none;text-align:center}
+#alarme.on{display:block}
+#alarme div{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
+#alarme b{display:block;font-family:"Silkscreen","Monaco","Courier New",monospace;font-weight:400;font-size:120px;line-height:130px;color:#ffe14d;text-shadow:7px 7px 0 #ff5c8a;text-transform:uppercase}
+#alarme span{display:block;margin-top:30px;font-size:30px;color:#fbf7ea}
+#erreur{position:fixed;left:50%;top:44px;margin-left:-300px;width:600px;z-index:60;background:#ff5c8a;color:#111;border:3px solid #111;padding:10px 16px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:15px}
+#hintFs{position:fixed;right:16px;bottom:10px;z-index:15;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:12px;letter-spacing:.08em;color:#fff;opacity:.8;text-shadow:1px 1px 0 #000}
+</style>
+</head>
+<body>
+<div id="menu"><span class="rb"></span><b>Tableau de bord</b><span class="mi">Fichier</span><span class="mi">Édition</span><span class="mi">Présentation</span><span class="mi">Spécial</span><span id="menuDate"></span></div>
+<div id="stage" class="idle">
+  <div class="win" style="left:44px;top:28px;width:700px;height:304px;animation-delay:.05s"><div class="tb c2"><i class="cl"></i><b class="ttl">Horloge</b><i class="zm"></i></div>
+    <div class="bd led"><div id="led"></div><div id="ledS"></div><div id="dateTxt"></div><div id="hello">Bonjour, Deniz</div></div></div>
+
+  <div class="win" style="left:44px;top:356px;width:700px;height:180px;animation-delay:.12s"><div class="tb c1"><i class="cl"></i><b class="ttl" id="wkLbl">Semaine</b><i class="zm"></i></div>
+    <div class="bd"><div id="week"></div></div></div>
+
+  <div class="win" style="left:44px;top:560px;width:700px;height:180px;animation-delay:.19s"><div class="tb c3"><i class="cl"></i><b class="ttl">Imprimante · Bambu A1</b><i class="zm"></i></div>
+    <div class="bd"><div id="bbNW"><span id="bbN">Connexion…</span></div><div id="bbP" class="lbl">…</div><div id="bbTr"><div id="bbF"></div></div><div id="bbE"><span id="bbE1"></span><span id="bbT"></span></div></div></div>
+
+  <div class="win" style="left:44px;top:764px;width:700px;height:228px;animation-delay:.26s"><div class="tb c4"><i class="cl"></i><b class="ttl" id="gLbl">Salle</b><i class="zm"></i></div>
+    <div class="bd"><div id="gymB"></div><div id="gymM"></div></div></div>
+
+  <div class="win" style="left:780px;top:28px;width:1096px;height:324px;animation-delay:.08s"><div class="tb c5"><i class="cl"></i><b class="ttl" id="wxLbl">Météo</b><i class="zm"></i></div>
+    <div class="bd"><div id="wxT"></div><div id="wxIco"></div><div id="wxC"></div><div id="wxHL"></div><div id="wxSun"></div><div id="wxDiv"></div><div id="hrs"></div></div></div>
+
+  <div class="win" style="left:780px;top:376px;width:548px;height:376px;animation-delay:.15s"><div class="tb c6"><i class="cl"></i><b class="ttl">Agenda</b><i class="zm"></i></div>
+    <div class="bd"><div id="calB"></div></div></div>
+
+  <div class="win" style="left:1352px;top:376px;width:524px;height:376px;animation-delay:.22s"><div class="tb c1"><i class="cl"></i><b class="ttl" id="remL">Rappels</b><i class="zm"></i></div>
+    <div class="bd"><div id="remB"></div></div></div>
+
+  <div class="win" style="left:780px;top:776px;width:700px;height:216px;animation-delay:.29s"><div class="tb c4"><i class="cl"></i><b class="ttl">Lecteur</b><i class="zm"></i></div>
+    <div class="bd"><div id="npL"><i></i><span id="npDev">Spotify · en attente</span></div>
+      <div id="cov"><div id="cv"></div></div>
+      <div id="tW"><span id="tT"></span></div><div id="aW"><span id="aT"></span></div>
+      <div id="pT"><div id="pF"></div></div><div id="pC" class="mono">0:00</div><div id="pD" class="mono">0:00</div>
+      <div id="ly1"></div><div id="ly2"></div><div id="lyS" class="mono"></div><div id="wave"></div></div></div>
+
+  <div class="ico" style="left:1530px;top:812px"><svg width="96" height="84" viewBox="0 0 96 84"><rect x="6" y="6" width="84" height="64" rx="4" fill="#e5dfc8" stroke="#111" stroke-width="4"/><rect x="14" y="14" width="68" height="14" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="76" cy="52" r="5" fill="#9be53d" stroke="#111" stroke-width="3"/><rect x="16" y="46" width="30" height="8" fill="#999" stroke="#111" stroke-width="2"/></svg>Macintosh HD</div>
+  <div class="ico" style="left:1710px;top:812px"><svg width="84" height="84" viewBox="0 0 84 84"><rect x="12" y="20" width="60" height="8" fill="#e5dfc8" stroke="#111" stroke-width="4"/><path d="M18 28h48l-4 48H22z" fill="#d6d6d6" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M32 36v32M42 36v32M52 36v32" stroke="#111" stroke-width="3"/><rect x="32" y="12" width="20" height="8" fill="#d6d6d6" stroke="#111" stroke-width="3"/></svg>Corbeille</div>
+</div>
+<div id="hintFs">OK · Entrée : plein écran</div>
+<div id="alarme"><div><b>Pièce<br>refroidie</b><span>Tu peux la retirer du plateau</span></div></div>
+<script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
+<script>
+(function(){
+  if (!String.prototype.padStart) String.prototype.padStart = function(n, ch){ var s = String(this); ch = ch === undefined ? " " : String(ch); if (s.length >= n || !ch) return s; var p = ""; while (p.length < n - s.length) p += ch; return p.slice(0, n - s.length) + s; };
+  if (!window.fetch) window.fetch = function(url, o){ return new Promise(function(ok, ko){ var x = new XMLHttpRequest(); x.open((o && o.method) || "GET", url, true); x.onload = function(){ var t = x.responseText; ok({ ok: x.status >= 200 && x.status < 300, status: x.status, text: function(){ return Promise.resolve(t); }, json: function(){ try { return Promise.resolve(JSON.parse(t)); } catch(e){ return Promise.reject(e); } } }); }; x.onerror = function(){ ko(new TypeError("Network request failed")); }; x.send(); }); };
+})();
+
+/**
+ * Copyright (c) 2014-present, Facebook, Inc.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+var runtime = (function (exports) {
+  "use strict";
+
+  var Op = Object.prototype;
+  var hasOwn = Op.hasOwnProperty;
+  var defineProperty = Object.defineProperty || function (obj, key, desc) { obj[key] = desc.value; };
+  var undefined; // More compressible than void 0.
+  var $Symbol = typeof Symbol === "function" ? Symbol : {};
+  var iteratorSymbol = $Symbol.iterator || "@@iterator";
+  var asyncIteratorSymbol = $Symbol.asyncIterator || "@@asyncIterator";
+  var toStringTagSymbol = $Symbol.toStringTag || "@@toStringTag";
+
+  function define(obj, key, value) {
+    Object.defineProperty(obj, key, {
+      value: value,
+      enumerable: true,
+      configurable: true,
+      writable: true
+    });
+    return obj[key];
+  }
+  try {
+    // IE 8 has a broken Object.defineProperty that only works on DOM objects.
+    define({}, "");
+  } catch (err) {
+    define = function(obj, key, value) {
+      return obj[key] = value;
+    };
+  }
+
+  function wrap(innerFn, outerFn, self, tryLocsList) {
+    // If outerFn provided and outerFn.prototype is a Generator, then outerFn.prototype instanceof Generator.
+    var protoGenerator = outerFn && outerFn.prototype instanceof Generator ? outerFn : Generator;
+    var generator = Object.create(protoGenerator.prototype);
+    var context = new Context(tryLocsList || []);
+
+    // The ._invoke method unifies the implementations of the .next,
+    // .throw, and .return methods.
+    defineProperty(generator, "_invoke", { value: makeInvokeMethod(innerFn, self, context) });
+
+    return generator;
+  }
+  exports.wrap = wrap;
+
+  // Try/catch helper to minimize deoptimizations. Returns a completion
+  // record like context.tryEntries[i].completion. This interface could
+  // have been (and was previously) designed to take a closure to be
+  // invoked without arguments, but in all the cases we care about we
+  // already have an existing method we want to call, so there's no need
+  // to create a new function object. We can even get away with assuming
+  // the method takes exactly one argument, since that happens to be true
+  // in every case, so we don't have to touch the arguments object. The
+  // only additional allocation required is the completion record, which
+  // has a stable shape and so hopefully should be cheap to allocate.
+  function tryCatch(fn, obj, arg) {
+    try {
+      return { type: "normal", arg: fn.call(obj, arg) };
+    } catch (err) {
+      return { type: "throw", arg: err };
+    }
+  }
+
+  var GenStateSuspendedStart = "suspendedStart";
+  var GenStateSuspendedYield = "suspendedYield";
+  var GenStateExecuting = "executing";
+  var GenStateCompleted = "completed";
+
+  // Returning this object from the innerFn has the same effect as
+  // breaking out of the dispatch switch statement.
+  var ContinueSentinel = {};
+
+  // Dummy constructor functions that we use as the .constructor and
+  // .constructor.prototype properties for functions that return Generator
+  // objects. For full spec compliance, you may wish to configure your
+  // minifier not to mangle the names of these two functions.
+  function Generator() {}
+  function GeneratorFunction() {}
+  function GeneratorFunctionPrototype() {}
+
+  // This is a polyfill for %IteratorPrototype% for environments that
+  // don't natively support it.
+  var IteratorPrototype = {};
+  define(IteratorPrototype, iteratorSymbol, function () {
+    return this;
+  });
+
+  var getProto = Object.getPrototypeOf;
+  var NativeIteratorPrototype = getProto && getProto(getProto(values([])));
+  if (NativeIteratorPrototype &&
+      NativeIteratorPrototype !== Op &&
+      hasOwn.call(NativeIteratorPrototype, iteratorSymbol)) {
+    // This environment has a native %IteratorPrototype%; use it instead
+    // of the polyfill.
+    IteratorPrototype = NativeIteratorPrototype;
+  }
+
+  var Gp = GeneratorFunctionPrototype.prototype =
+    Generator.prototype = Object.create(IteratorPrototype);
+  GeneratorFunction.prototype = GeneratorFunctionPrototype;
+  defineProperty(Gp, "constructor", { value: GeneratorFunctionPrototype, configurable: true });
+  defineProperty(
+    GeneratorFunctionPrototype,
+    "constructor",
+    { value: GeneratorFunction, configurable: true }
+  );
+  GeneratorFunction.displayName = define(
+    GeneratorFunctionPrototype,
+    toStringTagSymbol,
+    "GeneratorFunction"
+  );
+
+  // Helper for defining the .next, .throw, and .return methods of the
+  // Iterator interface in terms of a single ._invoke method.
+  function defineIteratorMethods(prototype) {
+    ["next", "throw", "return"].forEach(function(method) {
+      define(prototype, method, function(arg) {
+        return this._invoke(method, arg);
+      });
+    });
+  }
+
+  exports.isGeneratorFunction = function(genFun) {
+    var ctor = typeof genFun === "function" && genFun.constructor;
+    return ctor
+      ? ctor === GeneratorFunction ||
+        // For the native GeneratorFunction constructor, the best we can
+        // do is to check its .name property.
+        (ctor.displayName || ctor.name) === "GeneratorFunction"
+      : false;
+  };
+
+  exports.mark = function(genFun) {
+    if (Object.setPrototypeOf) {
+      Object.setPrototypeOf(genFun, GeneratorFunctionPrototype);
+    } else {
+      genFun.__proto__ = GeneratorFunctionPrototype;
+      define(genFun, toStringTagSymbol, "GeneratorFunction");
+    }
+    genFun.prototype = Object.create(Gp);
+    return genFun;
+  };
+
+  // Within the body of any async function, `await x` is transformed to
+  // `yield regeneratorRuntime.awrap(x)`, so that the runtime can test
+  // `hasOwn.call(value, "__await")` to determine if the yielded value is
+  // meant to be awaited.
+  exports.awrap = function(arg) {
+    return { __await: arg };
+  };
+
+  function AsyncIterator(generator, PromiseImpl) {
+    function invoke(method, arg, resolve, reject) {
+      var record = tryCatch(generator[method], generator, arg);
+      if (record.type === "throw") {
+        reject(record.arg);
+      } else {
+        var result = record.arg;
+        var value = result.value;
+        if (value &&
+            typeof value === "object" &&
+            hasOwn.call(value, "__await")) {
+          return PromiseImpl.resolve(value.__await).then(function(value) {
+            invoke("next", value, resolve, reject);
+          }, function(err) {
+            invoke("throw", err, resolve, reject);
+          });
+        }
+
+        return PromiseImpl.resolve(value).then(function(unwrapped) {
+          // When a yielded Promise is resolved, its final value becomes
+          // the .value of the Promise<{value,done}> result for the
+          // current iteration.
+          result.value = unwrapped;
+          resolve(result);
+        }, function(error) {
+          // If a rejected Promise was yielded, throw the rejection back
+          // into the async generator function so it can be handled there.
+          return invoke("throw", error, resolve, reject);
+        });
+      }
+    }
+
+    var previousPromise;
+
+    function enqueue(method, arg) {
+      function callInvokeWithMethodAndArg() {
+        return new PromiseImpl(function(resolve, reject) {
+          invoke(method, arg, resolve, reject);
+        });
+      }
+
+      return previousPromise =
+        // If enqueue has been called before, then we want to wait until
+        // all previous Promises have been resolved before calling invoke,
+        // so that results are always delivered in the correct order. If
+        // enqueue has not been called before, then it is important to
+        // call invoke immediately, without waiting on a callback to fire,
+        // so that the async generator function has the opportunity to do
+        // any necessary setup in a predictable way. This predictability
+        // is why the Promise constructor synchronously invokes its
+        // executor callback, and why async functions synchronously
+        // execute code before the first await. Since we implement simple
+        // async functions in terms of async generators, it is especially
+        // important to get this right, even though it requires care.
+        previousPromise ? previousPromise.then(
+          callInvokeWithMethodAndArg,
+          // Avoid propagating failures to Promises returned by later
+          // invocations of the iterator.
+          callInvokeWithMethodAndArg
+        ) : callInvokeWithMethodAndArg();
+    }
+
+    // Define the unified helper method that is used to implement .next,
+    // .throw, and .return (see defineIteratorMethods).
+    defineProperty(this, "_invoke", { value: enqueue });
+  }
+
+  defineIteratorMethods(AsyncIterator.prototype);
+  define(AsyncIterator.prototype, asyncIteratorSymbol, function () {
+    return this;
+  });
+  exports.AsyncIterator = AsyncIterator;
+
+  // Note that simple async functions are implemented on top of
+  // AsyncIterator objects; they just return a Promise for the value of
+  // the final result produced by the iterator.
+  exports.async = function(innerFn, outerFn, self, tryLocsList, PromiseImpl) {
+    if (PromiseImpl === void 0) PromiseImpl = Promise;
+
+    var iter = new AsyncIterator(
+      wrap(innerFn, outerFn, self, tryLocsList),
+      PromiseImpl
+    );
+
+    return exports.isGeneratorFunction(outerFn)
+      ? iter // If outerFn is a generator, return the full iterator.
+      : iter.next().then(function(result) {
+          return result.done ? result.value : iter.next();
+        });
+  };
+
+  function makeInvokeMethod(innerFn, self, context) {
+    var state = GenStateSuspendedStart;
+
+    return function invoke(method, arg) {
+      if (state === GenStateExecuting) {
+        throw new Error("Generator is already running");
+      }
+
+      if (state === GenStateCompleted) {
+        if (method === "throw") {
+          throw arg;
+        }
+
+        // Be forgiving, per GeneratorResume behavior specified since ES2015:
+        // ES2015 spec, step 3: https://262.ecma-international.org/6.0/#sec-generatorresume
+        // Latest spec, step 2: https://tc39.es/ecma262/#sec-generatorresume
+        return doneResult();
+      }
+
+      context.method = method;
+      context.arg = arg;
+
+      while (true) {
+        var delegate = context.delegate;
+        if (delegate) {
+          var delegateResult = maybeInvokeDelegate(delegate, context);
+          if (delegateResult) {
+            if (delegateResult === ContinueSentinel) continue;
+            return delegateResult;
+          }
+        }
+
+        if (context.method === "next") {
+          // Setting context._sent for legacy support of Babel's
+          // function.sent implementation.
+          context.sent = context._sent = context.arg;
+
+        } else if (context.method === "throw") {
+          if (state === GenStateSuspendedStart) {
+            state = GenStateCompleted;
+            throw context.arg;
+          }
+
+          context.dispatchException(context.arg);
+
+        } else if (context.method === "return") {
+          context.abrupt("return", context.arg);
+        }
+
+        state = GenStateExecuting;
+
+        var record = tryCatch(innerFn, self, context);
+        if (record.type === "normal") {
+          // If an exception is thrown from innerFn, we leave state ===
+          // GenStateExecuting and loop back for another invocation.
+          state = context.done
+            ? GenStateCompleted
+            : GenStateSuspendedYield;
+
+          if (record.arg === ContinueSentinel) {
+            continue;
+          }
+
+          return {
+            value: record.arg,
+            done: context.done
+          };
+
+        } else if (record.type === "throw") {
+          state = GenStateCompleted;
+          // Dispatch the exception by looping back around to the
+          // context.dispatchException(context.arg) call above.
+          context.method = "throw";
+          context.arg = record.arg;
+        }
+      }
+    };
+  }
+
+  // Call delegate.iterator[context.method](context.arg) and handle the
+  // result, either by returning a { value, done } result from the
+  // delegate iterator, or by modifying context.method and context.arg,
+  // setting context.delegate to null, and returning the ContinueSentinel.
+  function maybeInvokeDelegate(delegate, context) {
+    var methodName = context.method;
+    var method = delegate.iterator[methodName];
+    if (method === undefined) {
+      // A .throw or .return when the delegate iterator has no .throw
+      // method, or a missing .next method, always terminate the
+      // yield* loop.
+      context.delegate = null;
+
+      // Note: ["return"] must be used for ES3 parsing compatibility.
+      if (methodName === "throw" && delegate.iterator["return"]) {
+        // If the delegate iterator has a return method, give it a
+        // chance to clean up.
+        context.method = "return";
+        context.arg = undefined;
+        maybeInvokeDelegate(delegate, context);
+
+        if (context.method === "throw") {
+          // If maybeInvokeDelegate(context) changed context.method from
+          // "return" to "throw", let that override the TypeError below.
+          return ContinueSentinel;
+        }
+      }
+      if (methodName !== "return") {
+        context.method = "throw";
+        context.arg = new TypeError(
+          "The iterator does not provide a '" + methodName + "' method");
+      }
+
+      return ContinueSentinel;
+    }
+
+    var record = tryCatch(method, delegate.iterator, context.arg);
+
+    if (record.type === "throw") {
+      context.method = "throw";
+      context.arg = record.arg;
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    var info = record.arg;
+
+    if (! info) {
+      context.method = "throw";
+      context.arg = new TypeError("iterator result is not an object");
+      context.delegate = null;
+      return ContinueSentinel;
+    }
+
+    if (info.done) {
+      // Assign the result of the finished delegate to the temporary
+      // variable specified by delegate.resultName (see delegateYield).
+      context[delegate.resultName] = info.value;
+
+      // Resume execution at the desired location (see delegateYield).
+      context.next = delegate.nextLoc;
+
+      // If context.method was "throw" but the delegate handled the
+      // exception, let the outer generator proceed normally. If
+      // context.method was "next", forget context.arg since it has been
+      // "consumed" by the delegate iterator. If context.method was
+      // "return", allow the original .return call to continue in the
+      // outer generator.
+      if (context.method !== "return") {
+        context.method = "next";
+        context.arg = undefined;
+      }
+
+    } else {
+      // Re-yield the result returned by the delegate method.
+      return info;
+    }
+
+    // The delegate iterator is finished, so forget it and continue with
+    // the outer generator.
+    context.delegate = null;
+    return ContinueSentinel;
+  }
+
+  // Define Generator.prototype.{next,throw,return} in terms of the
+  // unified ._invoke helper method.
+  defineIteratorMethods(Gp);
+
+  define(Gp, toStringTagSymbol, "Generator");
+
+  // A Generator should always return itself as the iterator object when the
+  // @@iterator function is called on it. Some browsers' implementations of the
+  // iterator prototype chain incorrectly implement this, causing the Generator
+  // object to not be returned from this call. This ensures that doesn't happen.
+  // See https://github.com/facebook/regenerator/issues/274 for more details.
+  define(Gp, iteratorSymbol, function() {
+    return this;
+  });
+
+  define(Gp, "toString", function() {
+    return "[object Generator]";
+  });
+
+  function pushTryEntry(locs) {
+    var entry = { tryLoc: locs[0] };
+
+    if (1 in locs) {
+      entry.catchLoc = locs[1];
+    }
+
+    if (2 in locs) {
+      entry.finallyLoc = locs[2];
+      entry.afterLoc = locs[3];
+    }
+
+    this.tryEntries.push(entry);
+  }
+
+  function resetTryEntry(entry) {
+    var record = entry.completion || {};
+    record.type = "normal";
+    delete record.arg;
+    entry.completion = record;
+  }
+
+  function Context(tryLocsList) {
+    // The root entry object (effectively a try statement without a catch
+    // or a finally block) gives us a place to store values thrown from
+    // locations where there is no enclosing try statement.
+    this.tryEntries = [{ tryLoc: "root" }];
+    tryLocsList.forEach(pushTryEntry, this);
+    this.reset(true);
+  }
+
+  exports.keys = function(val) {
+    var object = Object(val);
+    var keys = [];
+    for (var key in object) {
+      keys.push(key);
+    }
+    keys.reverse();
+
+    // Rather than returning an object with a next method, we keep
+    // things simple and return the next function itself.
+    return function next() {
+      while (keys.length) {
+        var key = keys.pop();
+        if (key in object) {
+          next.value = key;
+          next.done = false;
+          return next;
+        }
+      }
+
+      // To avoid creating an additional object, we just hang the .value
+      // and .done properties off the next function object itself. This
+      // also ensures that the minifier will not anonymize the function.
+      next.done = true;
+      return next;
+    };
+  };
+
+  function values(iterable) {
+    if (iterable != null) {
+      var iteratorMethod = iterable[iteratorSymbol];
+      if (iteratorMethod) {
+        return iteratorMethod.call(iterable);
+      }
+
+      if (typeof iterable.next === "function") {
+        return iterable;
+      }
+
+      if (!isNaN(iterable.length)) {
+        var i = -1, next = function next() {
+          while (++i < iterable.length) {
+            if (hasOwn.call(iterable, i)) {
+              next.value = iterable[i];
+              next.done = false;
+              return next;
+            }
+          }
+
+          next.value = undefined;
+          next.done = true;
+
+          return next;
+        };
+
+        return next.next = next;
+      }
+    }
+
+    throw new TypeError(typeof iterable + " is not iterable");
+  }
+  exports.values = values;
+
+  function doneResult() {
+    return { value: undefined, done: true };
+  }
+
+  Context.prototype = {
+    constructor: Context,
+
+    reset: function(skipTempReset) {
+      this.prev = 0;
+      this.next = 0;
+      // Resetting context._sent for legacy support of Babel's
+      // function.sent implementation.
+      this.sent = this._sent = undefined;
+      this.done = false;
+      this.delegate = null;
+
+      this.method = "next";
+      this.arg = undefined;
+
+      this.tryEntries.forEach(resetTryEntry);
+
+      if (!skipTempReset) {
+        for (var name in this) {
+          // Not sure about the optimal order of these conditions:
+          if (name.charAt(0) === "t" &&
+              hasOwn.call(this, name) &&
+              !isNaN(+name.slice(1))) {
+            this[name] = undefined;
+          }
+        }
+      }
+    },
+
+    stop: function() {
+      this.done = true;
+
+      var rootEntry = this.tryEntries[0];
+      var rootRecord = rootEntry.completion;
+      if (rootRecord.type === "throw") {
+        throw rootRecord.arg;
+      }
+
+      return this.rval;
+    },
+
+    dispatchException: function(exception) {
+      if (this.done) {
+        throw exception;
+      }
+
+      var context = this;
+      function handle(loc, caught) {
+        record.type = "throw";
+        record.arg = exception;
+        context.next = loc;
+
+        if (caught) {
+          // If the dispatched exception was caught by a catch block,
+          // then let that catch block handle the exception normally.
+          context.method = "next";
+          context.arg = undefined;
+        }
+
+        return !! caught;
+      }
+
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        var record = entry.completion;
+
+        if (entry.tryLoc === "root") {
+          // Exception thrown outside of any try block that could handle
+          // it, so set the completion value of the entire function to
+          // throw the exception.
+          return handle("end");
+        }
+
+        if (entry.tryLoc <= this.prev) {
+          var hasCatch = hasOwn.call(entry, "catchLoc");
+          var hasFinally = hasOwn.call(entry, "finallyLoc");
+
+          if (hasCatch && hasFinally) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            } else if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+
+          } else if (hasCatch) {
+            if (this.prev < entry.catchLoc) {
+              return handle(entry.catchLoc, true);
+            }
+
+          } else if (hasFinally) {
+            if (this.prev < entry.finallyLoc) {
+              return handle(entry.finallyLoc);
+            }
+
+          } else {
+            throw new Error("try statement without catch or finally");
+          }
+        }
+      }
+    },
+
+    abrupt: function(type, arg) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.tryLoc <= this.prev &&
+            hasOwn.call(entry, "finallyLoc") &&
+            this.prev < entry.finallyLoc) {
+          var finallyEntry = entry;
+          break;
+        }
+      }
+
+      if (finallyEntry &&
+          (type === "break" ||
+           type === "continue") &&
+          finallyEntry.tryLoc <= arg &&
+          arg <= finallyEntry.finallyLoc) {
+        // Ignore the finally entry if control is not jumping to a
+        // location outside the try/catch block.
+        finallyEntry = null;
+      }
+
+      var record = finallyEntry ? finallyEntry.completion : {};
+      record.type = type;
+      record.arg = arg;
+
+      if (finallyEntry) {
+        this.method = "next";
+        this.next = finallyEntry.finallyLoc;
+        return ContinueSentinel;
+      }
+
+      return this.complete(record);
+    },
+
+    complete: function(record, afterLoc) {
+      if (record.type === "throw") {
+        throw record.arg;
+      }
+
+      if (record.type === "break" ||
+          record.type === "continue") {
+        this.next = record.arg;
+      } else if (record.type === "return") {
+        this.rval = this.arg = record.arg;
+        this.method = "return";
+        this.next = "end";
+      } else if (record.type === "normal" && afterLoc) {
+        this.next = afterLoc;
+      }
+
+      return ContinueSentinel;
+    },
+
+    finish: function(finallyLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.finallyLoc === finallyLoc) {
+          this.complete(entry.completion, entry.afterLoc);
+          resetTryEntry(entry);
+          return ContinueSentinel;
+        }
+      }
+    },
+
+    "catch": function(tryLoc) {
+      for (var i = this.tryEntries.length - 1; i >= 0; --i) {
+        var entry = this.tryEntries[i];
+        if (entry.tryLoc === tryLoc) {
+          var record = entry.completion;
+          if (record.type === "throw") {
+            var thrown = record.arg;
+            resetTryEntry(entry);
+          }
+          return thrown;
+        }
+      }
+
+      // The context.catch method must only be called with a location
+      // argument that corresponds to a known catch block.
+      throw new Error("illegal catch attempt");
+    },
+
+    delegateYield: function(iterable, resultName, nextLoc) {
+      this.delegate = {
+        iterator: values(iterable),
+        resultName: resultName,
+        nextLoc: nextLoc
+      };
+
+      if (this.method === "next") {
+        // Deliberately forget the last sent value so that we don't
+        // accidentally pass it on to the delegate.
+        this.arg = undefined;
+      }
+
+      return ContinueSentinel;
+    }
+  };
+
+  // Regardless of whether this script is executing as a CommonJS module
+  // or not, return the runtime object so that we can declare the variable
+  // regeneratorRuntime in the outer scope, which allows this module to be
+  // injected easily by `bin/regenerator --include-runtime script.js`.
+  return exports;
+
+}(
+  // If this script is executing as a CommonJS module, use module.exports
+  // as the regeneratorRuntime namespace. Otherwise create a new empty
+  // object. Either way, the resulting object will be used to initialize
+  // the regeneratorRuntime variable at the top of this file.
+  typeof module === "object" ? module.exports : {}
+));
+
+try {
+  regeneratorRuntime = runtime;
+} catch (accidentalStrictMode) {
+  // This module should not be running in strict mode, so the above
+  // assignment should always work unless something is misconfigured. Just
+  // in case runtime.js accidentally runs in strict mode, in modern engines
+  // we can explicitly access globalThis. In older engines we can escape
+  // strict mode using a global Function call. This could conceivably fail
+  // if a Content Security Policy forbids using Function, but in that case
+  // the proper solution is to fix the accidental strict mode problem. If
+  // you've misconfigured your bundler to force strict mode and applied a
+  // CSP to forbid Function, and you're not willing to fix either of those
+  // problems, please detail your unique predicament in a GitHub issue.
+  if (typeof globalThis === "object") {
+    globalThis.regeneratorRuntime = runtime;
+  } else {
+    Function("r", "regeneratorRuntime = r")(runtime);
+  }
+}
+
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == typeof h && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator.return && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(typeof e + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, catch: function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function _createForOfIteratorHelper(r, e) { var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (!t) { if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) { t && (r = t); var _n = 0, F = function F() {}; return { s: F, n: function n() { return _n >= r.length ? { done: !0 } : { done: !1, value: r[_n++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var o, a = !0, u = !1; return { s: function s() { t = t.call(r); }, n: function n() { var r = t.next(); return a = r.done, r; }, e: function e(r) { u = !0, o = r; }, f: function f() { try { a || null == t.return || t.return(); } finally { if (u) throw o; } } }; }
+function _unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return _arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function afficherErreur(m) {
+  var b = document.getElementById("erreur");
+  if (!b) {
+    b = document.createElement("div");
+    b.id = "erreur";
+    b.onclick = function () {
+      b.remove();
+    };
+    document.body.appendChild(b);
+  }
+  b.textContent = "Erreur : " + m;
+}
+addEventListener("error", function (e) {
+  return afficherErreur(e.message || "inconnue");
+});
+addEventListener("unhandledrejection", function (e) {
+  return afficherErreur(e.reason && e.reason.message || e.reason || "inconnue");
+});
+var CFG = {
+  lat: 45.19,
+  lon: 5.72,
+  ville: "Grenoble",
+  wk: "https://cal-k7x92mqp4v.deniz-walzberg.workers.dev"
+};
+var $ = function $(id) {
+  return document.getElementById(id);
+};
+var pad = function pad(n) {
+  return String(n).padStart(2, "0");
+};
+var fmtN = function fmtN(n) {
+  var d = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+  return Number(n).toLocaleString("fr-FR", {
+    maximumFractionDigits: d
+  });
+};
+var fmtT = function fmtT(ms) {
+  var s = Math.max(0, Math.round(ms / 1000));
+  return Math.floor(s / 60) + ":" + pad(s % 60);
+};
+var fmtReste = function fmtReste(ms) {
+  var s = Math.max(0, Math.ceil(ms / 1000)),
+    h = Math.floor(s / 3600),
+    m = Math.floor(s % 3600 / 60);
+  return h ? h + "H" + pad(m) : m + ":" + pad(s % 60);
+};
+
+/* Scène fixe de 1920×1040 mise à l'échelle sous la barre de menus : le « bureau » (le fond) couvre tout l'écran, donc aucune barre noire */
+var lastWx = null;
+function ajuster() {
+  var H = innerHeight - 34,
+    s = Math.min(innerWidth / 1920, H / 1040),
+    st = $("stage");
+  st.style.webkitTransform = st.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (34 + (H - 1040 * s) / 2) + "px) scale(" + s + ")";
+  if (lastWx) renderWx(lastWx);
+  construireOnde();
+}
+addEventListener("resize", ajuster);
+ajuster();
+
+/* Texte qui défile quand il est trop long */
+function marquee(el) {
+  var c = el.parentNode;
+  if (!c) return;
+  el.classList.remove("defile");
+  var trop = el.scrollWidth - c.clientWidth;
+  if (trop > 2) {
+    el.style.setProperty("--d", -trop + "px");
+    el.style.setProperty("--t", (trop / 40 + 4).toFixed(1) + "s");
+    void el.offsetWidth;
+    el.classList.add("defile");
+  }
+}
+function texteDefilant(id, txt) {
+  var el = $(id);
+  if (el.dataset.t === txt) return;
+  el.textContent = txt;
+  el.dataset.t = txt;
+  marquee(el);
+}
+
+/* ───── Horloge ───── */
+var JOURS = ["DIM.", "LUN.", "MAR.", "MER.", "JEU.", "VEN.", "SAM."],
+  MOIS = ["JANV.", "FÉVR.", "MARS", "AVR.", "MAI", "JUIN", "JUIL.", "AOÛT", "SEPT.", "OCT.", "NOV.", "DÉC."];
+var MOIS_L = ["JANVIER", "FÉVRIER", "MARS", "AVRIL", "MAI", "JUIN", "JUILLET", "AOÛT", "SEPTEMBRE", "OCTOBRE", "NOVEMBRE", "DÉCEMBRE"];
+function numSemaine(d) {
+  var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  var a = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return Math.ceil(((t - a) / 864e5 + 1) / 7);
+}
+var JOURS_L = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+  MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+/* Affichage LED à 7 segments (dessiné en SVG : aucune police nécessaire) */
+var LED_ON = "#ffb000",
+  LED_OFF = "rgba(255,176,0,.11)";
+var SEGS = {
+  "0": "abcdef",
+  "1": "bc",
+  "2": "abdeg",
+  "3": "abcdg",
+  "4": "bcfg",
+  "5": "acdfg",
+  "6": "acdefg",
+  "7": "abc",
+  "8": "abcdefg",
+  "9": "abcdfg",
+  "-": "g"
+};
+function led(txt, h, on, off) {
+  var w = h * .56,
+    t = h * .15,
+    g = h * .15,
+    cw = t * 1.9;
+  var x = 0,
+    out = "";
+  txt = String(txt);
+  var _loop = function _loop() {
+      var c = txt.charAt(i);
+      if (c === ":") {
+        var cx = (x + cw / 2 - t / 2).toFixed(1);
+        out += '<g class="pts"><rect x="' + cx + '" y="' + (h * .3).toFixed(1) + '" width="' + t.toFixed(1) + '" height="' + t.toFixed(1) + '" rx="' + (t * .3).toFixed(1) + '" fill="' + on + '"/><rect x="' + cx + '" y="' + (h * .62).toFixed(1) + '" width="' + t.toFixed(1) + '" height="' + t.toFixed(1) + '" rx="' + (t * .3).toFixed(1) + '" fill="' + on + '"/></g>';
+        x += cw + g;
+        return 0; // continue
+      }
+      if (c === "°") {
+        out += '<circle cx="' + (x + t * 1.1).toFixed(1) + '" cy="' + (t * 1.3).toFixed(1) + '" r="' + (t * .85).toFixed(1) + '" fill="none" stroke="' + on + '" stroke-width="' + (t * .55).toFixed(1) + '"/>';
+        x += t * 2.7 + g;
+        return 0; // continue
+      }
+      if (c === " ") {
+        x += w * .45;
+        return 0; // continue
+      }
+      var set = SEGS[c] || "";
+      var geo = {
+        a: [t, 0, w - 2 * t, t],
+        b: [w - t, t, t, (h - 3 * t) / 2],
+        c: [w - t, (h + t) / 2, t, (h - 3 * t) / 2],
+        d: [t, h - t, w - 2 * t, t],
+        e: [0, (h + t) / 2, t, (h - 3 * t) / 2],
+        f: [0, t, t, (h - 3 * t) / 2],
+        g: [t, (h - t) / 2, w - 2 * t, t]
+      };
+      "abcdefg".split("").forEach(function (k) {
+        var r = geo[k];
+        out += '<rect x="' + (x + r[0] + 1).toFixed(1) + '" y="' + (r[1] + 1).toFixed(1) + '" width="' + (r[2] - 2).toFixed(1) + '" height="' + (r[3] - 2).toFixed(1) + '" rx="' + (t * .4).toFixed(1) + '" fill="' + (set.indexOf(k) >= 0 ? on : off) + '"/>';
+      });
+      x += w + g;
+    },
+    _ret;
+  for (var i = 0; i < txt.length; i++) {
+    _ret = _loop();
+    if (_ret === 0) continue;
+  }
+  var total = Math.max(1, x - g);
+  return '<svg width="' + total.toFixed(0) + '" height="' + h + '" viewBox="0 0 ' + total.toFixed(1) + ' ' + h + '" aria-hidden="true">' + out + '</svg>';
+}
+var semaineJour = "",
+  salleJours = [];
+function majSemaine(d) {
+  var j = d.toDateString();
+  if (j === semaineJour) return;
+  semaineJour = j;
+  var lundi = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7),
+    auj0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var N = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"];
+  $("wkLbl").textContent = "Semaine " + numSemaine(d) + " — " + MOIS_L[d.getMonth()];
+  $("week").innerHTML = Array.from({
+    length: 7
+  }, function (_, i) {
+    var x = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + i);
+    return '<div class="wk' + (x.toDateString() === j ? " now" : "") + (x < auj0 ? " past" : "") + '"><small>' + N[i] + '</small><b>' + x.getDate() + '</b>' + (salleJours[i] ? '<i class="dot"></i>' : "") + '</div>';
+  }).join("");
+}
+var ledHM = "";
+function tick() {
+  var d = new Date(),
+    s = d.getSeconds(),
+    hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
+  if (hm !== ledHM) {
+    ledHM = hm;
+    $("led").innerHTML = led(hm, 150, LED_ON, LED_OFF);
+  }
+  $("ledS").innerHTML = led(pad(s), 54, LED_ON, LED_OFF);
+  $("dateTxt").textContent = JOURS_L[d.getDay()] + " " + d.getDate() + " " + MOIS_LONG[d.getMonth()];
+  $("menuDate").textContent = JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()] + "   " + hm;
+  majSemaine(d);
+}
+tick();
+setInterval(tick, 1000);
+
+/* ───── Météo ───── */
+var WXL = {
+  0: "Ensoleillé",
+  1: "Plutôt dégagé",
+  2: "Partiellement nuageux",
+  3: "Couvert",
+  45: "Brouillard",
+  48: "Brouillard",
+  51: "Bruine",
+  53: "Bruine",
+  55: "Bruine",
+  61: "Pluie",
+  63: "Pluie",
+  65: "Forte pluie",
+  71: "Neige",
+  73: "Neige",
+  75: "Forte neige",
+  80: "Averses",
+  81: "Averses",
+  82: "Fortes averses",
+  95: "Orage",
+  96: "Orage",
+  99: "Orage"
+};
+var NUA_FORMES = '<circle cx="17" cy="29" r="7.5"/><circle cx="27" cy="25" r="9.5"/><circle cx="36" cy="31" r="6"/><rect x="13" y="29" width="28" height="9" rx="4.5"/>';
+var nuage = function nuage(fill) {
+  return '<g fill="#111" stroke="#111" stroke-width="5" stroke-linejoin="round">' + NUA_FORMES + '</g><g fill="' + fill + '">' + NUA_FORMES + '</g>';
+};
+var SOL = function SOL(cx, cy, r) {
+  var rayons = "";
+  for (var k = 0; k < 8; k++) {
+    var a = k * Math.PI / 4;
+    rayons += '<line x1="' + (cx + Math.cos(a) * (r + 3)).toFixed(1) + '" y1="' + (cy + Math.sin(a) * (r + 3)).toFixed(1) + '" x2="' + (cx + Math.cos(a) * (r + 7)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * (r + 7)).toFixed(1) + '"/>';
+  }
+  return '<g stroke="#111" stroke-width="7.4" stroke-linecap="round">' + rayons + '</g><g stroke="#ffcf1f" stroke-width="3.4" stroke-linecap="round">' + rayons + '</g><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="#ffcf1f" stroke="#111" stroke-width="2.6"/>';
+};
+var svgW = function svgW(inner) {
+  return '<svg class="wi" viewBox="0 0 48 52" aria-hidden="true">' + inner + '</svg>';
+};
+var gouttes = '<g stroke="#111" stroke-width="6.4" stroke-linecap="round"><line x1="19" y1="42" x2="17" y2="48"/><line x1="27" y1="42" x2="25" y2="48"/><line x1="35" y1="42" x2="33" y2="48"/></g><g stroke="#1fb5ff" stroke-width="3" stroke-linecap="round"><line x1="19" y1="42" x2="17" y2="48"/><line x1="27" y1="42" x2="25" y2="48"/><line x1="35" y1="42" x2="33" y2="48"/></g>';
+var ICONES = {
+  sun: svgW(SOL(24, 26, 9)),
+  partly: svgW(SOL(17, 17, 7) + nuage("#fff")),
+  cloud: svgW(nuage("#fff")),
+  rain: svgW(nuage("#fff") + gouttes),
+  snow: svgW(nuage("#fff") + '<g fill="#fff" stroke="#111" stroke-width="1.8"><circle cx="19" cy="44" r="2.8"/><circle cx="27" cy="47" r="2.8"/><circle cx="35" cy="44" r="2.8"/></g>'),
+  storm: svgW(nuage("#b9b9b9") + '<polygon points="27,31 19,42 25,42 22,51 33,37 27,37" fill="#ffcf1f" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/>'),
+  fog: svgW('<g stroke="#111" stroke-width="7" stroke-linecap="round"><line x1="10" y1="20" x2="38" y2="20"/><line x1="8" y1="28" x2="40" y2="28"/><line x1="12" y1="36" x2="36" y2="36"/></g><g stroke="#dcdcdc" stroke-width="3.2" stroke-linecap="round"><line x1="10" y1="20" x2="38" y2="20"/><line x1="8" y1="28" x2="40" y2="28"/><line x1="12" y1="36" x2="36" y2="36"/></g>')
+};
+var cleIcone = function cleIcone(c) {
+  return c === 0 || c === 1 ? "sun" : c === 2 ? "partly" : c === 3 ? "cloud" : c === 45 || c === 48 ? "fog" : c >= 71 && c <= 77 || c === 85 || c === 86 ? "snow" : c >= 95 ? "storm" : "rain";
+};
+var icone = function icone(c) {
+  return ICONES[cleIcone(+c)];
+};
+function renderWx(r) {
+  lastWx = r;
+  var c = r.current.weather_code,
+    t = Math.round(r.current.temperature_2m);
+  $("wxLbl").textContent = "Météo · " + CFG.ville;
+  $("wxT").innerHTML = led(t + "°", 118, LED_ON, LED_OFF);
+  $("wxC").textContent = WXL[c] || "—";
+  $("wxIco").innerHTML = icone(c);
+  var h = r.hourly,
+    now = new Date();
+  var cle = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate()) + "T" + pad(now.getHours()) + ":00";
+  var i = h.time.indexOf(cle);
+  if (i < 0) i = 0;
+  i += 1;
+  var W = Math.max(360, ($("hrs").clientWidth || 640) - 8),
+    H = 180;
+  var n = Math.min(h.time.length - i, Math.max(6, Math.floor(W / 56)));
+  if (n >= 3) {
+    var vals = h.temperature_2m.slice(i, i + n),
+      mn = Math.min.apply(null, vals),
+      mx = Math.max.apply(null, vals),
+      ec = Math.max(1, mx - mn);
+    var px = function px(k) {
+        return 16 + k * ((W - 32) / (n - 1));
+      },
+      py = function py(v) {
+        return 44 + (H - 84) * (1 - (v - mn) / ec);
+      };
+    var svg = '<svg class="ch" width="' + W + '" height="' + (H + 28) + '" viewBox="0 0 ' + W + ' ' + (H + 28) + '">';
+    for (var g = 0; g < 5; g++) {
+      var y = (44 + g * ((H - 84) / 4)).toFixed(1);
+      svg += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#cfc8b0" stroke-width="1.5" stroke-dasharray="4 5"/>';
+    }
+    var d = "";
+    vals.forEach(function (v, k) {
+      d += (k ? " L" : "M") + px(k).toFixed(1) + " " + py(v).toFixed(1);
+    });
+    svg += '<path d="' + d + '" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="miter"/>';
+    vals.forEach(function (v, k) {
+      var x = px(k),
+        y = py(v),
+        s = k === 0 ? 15 : 11;
+      svg += '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" fill="' + (k === 0 ? "#ff9f1c" : "#ff5c8a") + '" stroke="#111" stroke-width="2.4"/>';
+      if (k % 2 === 0) svg += '<text x="' + x.toFixed(1) + '" y="' + (y - 14).toFixed(1) + '" text-anchor="middle" font-family="Space Mono,Monaco,monospace" font-size="18" font-weight="700" fill="#111">' + Math.round(v) + '°</text><text x="' + x.toFixed(1) + '" y="' + (H + 20) + '" text-anchor="middle" font-family="Silkscreen,Monaco,monospace" font-size="14" fill="#555">' + h.time[i + k].slice(11, 13) + 'H</text>';
+    });
+    svg += '</svg>';
+    var ic = "";
+    vals.forEach(function (v, k) {
+      if (k % 3 === 0) ic += '<span class="hi" style="left:' + (px(k) - 17).toFixed(1) + 'px">' + icone(h.weather_code[i + k]) + '</span>';
+    });
+    $("hrs").innerHTML = ic + svg;
+  }
+  var dj = r.daily;
+  if (dj) {
+    $("wxHL").textContent = "Max " + Math.round(dj.temperature_2m_max[0]) + "°  Min " + Math.round(dj.temperature_2m_min[0]) + "°";
+    $("wxSun").textContent = "Lever " + dj.sunrise[0].slice(11, 16) + "  ·  Coucher " + dj.sunset[0].slice(11, 16);
+  }
+}
+function loadWx() {
+  return _loadWx.apply(this, arguments);
+}
+function _loadWx() {
+  _loadWx = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+    return _regeneratorRuntime().wrap(function _callee$(_context) {
+      while (1) switch (_context.prev = _context.next) {
+        case 0:
+          _context.prev = 0;
+          _context.t0 = renderWx;
+          _context.next = 4;
+          return fetch("https://api.open-meteo.com/v1/forecast?latitude=" + CFG.lat + "&longitude=" + CFG.lon + "&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&forecast_days=5&timezone=auto");
+        case 4:
+          _context.next = 6;
+          return _context.sent.json();
+        case 6:
+          _context.t1 = _context.sent;
+          (0, _context.t0)(_context.t1);
+          _context.next = 13;
+          break;
+        case 10:
+          _context.prev = 10;
+          _context.t2 = _context["catch"](0);
+          console.warn("Météo indisponible", _context.t2);
+        case 13:
+        case "end":
+          return _context.stop();
+      }
+    }, _callee, null, [[0, 10]]);
+  }));
+  return _loadWx.apply(this, arguments);
+}
+loadWx();
+setInterval(loadWx, 600000);
+
+/* ───── Salle ───── */
+function renderGym(g) {
+  salleJours = g.jours || [];
+  semaineJour = "";
+  majSemaine(new Date());
+  $("gLbl").textContent = "Salle · " + g.count + "/" + g.objectif;
+  $("gymB").innerHTML = Array.from({
+    length: g.objectif
+  }, function (_, i) {
+    return '<i class="' + (i < g.count ? "on" : "") + '"></i>';
+  }).join("");
+  var reste = g.objectif - g.count,
+    dispo = 6 - g.today + (g.jours[g.today] ? 0 : 1);
+  var msg = reste <= 0 ? "Objectif atteint" : dispo < reste ? "Objectif difficile cette semaine" : dispo === reste ? "Chaque jour compte : il faut y aller" : "Plus que " + reste + " séance" + (reste > 1 ? "s" : "") + " cette semaine";
+  var der = "Aucune séance enregistrée";
+  if (g.derniere) {
+    var p = String(g.derniere).split("-"),
+      dd = new Date(+p[0], +p[1] - 1, +p[2]),
+      auj = new Date();
+    auj.setHours(0, 0, 0, 0);
+    var j = Math.round((auj - dd) / 864e5);
+    der = "Dernière séance " + (j <= 0 ? "aujourd’hui" : j === 1 ? "hier" : "il y a " + j + " jours");
+  }
+  $("gymM").innerHTML = '<div class="a1">' + msg + '</div><div class="mono">' + der + '</div>' + (g.streak > 0 ? '<div class="mono">' + g.streak + ' semaine' + (g.streak > 1 ? "s" : "") + ' d’affilée</div>' : "");
+}
+function loadGym() {
+  return _loadGym.apply(this, arguments);
+}
+function _loadGym() {
+  _loadGym = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+    var g;
+    return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+      while (1) switch (_context2.prev = _context2.next) {
+        case 0:
+          _context2.prev = 0;
+          _context2.next = 3;
+          return fetch(CFG.wk + "/salle");
+        case 3:
+          _context2.next = 5;
+          return _context2.sent.json();
+        case 5:
+          g = _context2.sent;
+          if (g && typeof g.objectif === "number" && Array.isArray(g.jours)) renderGym(g);
+          _context2.next = 11;
+          break;
+        case 9:
+          _context2.prev = 9;
+          _context2.t0 = _context2["catch"](0);
+        case 11:
+        case "end":
+          return _context2.stop();
+      }
+    }, _callee2, null, [[0, 9]]);
+  }));
+  return _loadGym.apply(this, arguments);
+}
+loadGym();
+setInterval(loadGym, 120000);
+
+/* ───── Agenda (calendriers iCloud lus par le Worker) et rappels iOS ───── */
+var events = [],
+  calErr = false,
+  rappels = null,
+  remErr = false;
+var esc = function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
+    }[c];
+  });
+};
+function expandICS(txt, from, to) {
+  var out = [],
+    comp = new ICAL.Component(ICAL.parse(txt));
+  comp.getAllSubcomponents("vtimezone").forEach(function (tz) {
+    try {
+      ICAL.TimezoneService.register(tz);
+    } catch (_) {}
+  });
+  var masters = new Map(),
+    exc = [];
+  comp.getAllSubcomponents("vevent").forEach(function (v) {
+    var e = new ICAL.Event(v);
+    if (e.isRecurrenceException()) exc.push(e);else masters.set(e.uid, e);
+  });
+  exc.forEach(function (x) {
+    var m = masters.get(x.uid);
+    if (m) m.relateException(x);
+  });
+  var skipBefore = new Date(+from - 2 * 864e5);
+  masters.forEach(function (e) {
+    var titre = e.summary || "Sans titre";
+    if (e.isRecurring()) {
+      var it = e.iterator();
+      var next,
+        n = 0;
+      while ((next = it.next()) && n++ < 20000) {
+        var sd = next.toJSDate();
+        if (sd > to) break;
+        if (sd < skipBefore) continue;
+        var d = e.getOccurrenceDetails(next),
+          s = d.startDate.toJSDate(),
+          en = d.endDate.toJSDate();
+        if (en >= from && s <= to) out.push({
+          n: d.item.summary || titre,
+          s,
+          e: en
+        });
+      }
+    } else {
+      var _s = e.startDate.toJSDate(),
+        _en = e.endDate ? e.endDate.toJSDate() : _s;
+      if (_en >= from && _s <= to) out.push({
+        n: titre,
+        s: _s,
+        e: _en
+      });
+    }
+  });
+  return out;
+}
+function loadCal() {
+  return _loadCal.apply(this, arguments);
+}
+function _loadCal() {
+  _loadCal = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+    var from, to, res, cals, merged, vus;
+    return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+      while (1) switch (_context3.prev = _context3.next) {
+        case 0:
+          from = new Date(Date.now() - 864e5), to = new Date(Date.now() + 30 * 864e5);
+          _context3.prev = 1;
+          if (!(typeof ICAL === "undefined")) {
+            _context3.next = 4;
+            break;
+          }
+          throw new Error("bibliothèque de calendrier absente");
+        case 4:
+          _context3.next = 6;
+          return fetch(CFG.wk + "/");
+        case 6:
+          res = _context3.sent;
+          if (res.ok) {
+            _context3.next = 9;
+            break;
+          }
+          throw new Error("HTTP " + res.status);
+        case 9:
+          _context3.next = 11;
+          return res.json();
+        case 11:
+          cals = _context3.sent;
+          merged = [];
+          cals.forEach(function (txt) {
+            try {
+              merged.push.apply(merged, expandICS(txt, from, to));
+            } catch (e) {
+              console.warn("Calendrier ignoré :", e);
+            }
+          });
+          vus = new Set();
+          events = merged.filter(function (e) {
+            var k = e.n + "|" + e.s.getTime();
+            if (vus.has(k)) return false;
+            vus.add(k);
+            return true;
+          });
+          calErr = false;
+          _context3.next = 23;
+          break;
+        case 19:
+          _context3.prev = 19;
+          _context3.t0 = _context3["catch"](1);
+          console.warn("Calendrier indisponible :", _context3.t0);
+          calErr = true;
+        case 23:
+          events.sort(function (a, b) {
+            return a.s - b.s;
+          });
+          renderCal();
+        case 25:
+        case "end":
+          return _context3.stop();
+      }
+    }, _callee3, null, [[1, 19]]);
+  }));
+  return _loadCal.apply(this, arguments);
+}
+function renderCal() {
+  var now = new Date(),
+    sod = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var hm = function hm(d) {
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  };
+  var jours = new Map();
+  events.filter(function (e) {
+    return e.e > now;
+  }).forEach(function (e) {
+    var j = new Date(Math.max(+e.s, +sod)),
+      k = new Date(j.getFullYear(), j.getMonth(), j.getDate()).getTime();
+    if (!jours.has(k)) jours.set(k, []);
+    jours.get(k).push(e);
+  });
+  var cles = Array.from(jours.keys()).sort(function (a, b) {
+    return a - b;
+  });
+  var html = "",
+    budget = 308;
+  var _iterator = _createForOfIteratorHelper(cles),
+    _step;
+  try {
+    var _loop2 = function _loop2() {
+      var k = _step.value;
+      if (budget < 88) return 1; // break
+      var diff = Math.round((k - sod.getTime()) / 864e5);
+      html += '<div class="dh">' + (diff === 0 ? "Aujourd’hui" : diff === 1 ? "Demain" : function () {
+        var q = new Date(k);
+        return JOURS[q.getDay()] + " " + q.getDate() + " " + MOIS[q.getMonth()];
+      }()) + '</div>';
+      budget -= 34;
+      var _iterator2 = _createForOfIteratorHelper(jours.get(k)),
+        _step2;
+      try {
+        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
+          var e = _step2.value;
+          if (budget < 54) break;
+          var toute = e.e - e.s >= 864e5 - 36e5 && e.s.getHours() === 0 && e.s.getMinutes() === 0,
+            enCours = e.s <= now;
+          html += '<div class="ev' + (enCours && !toute ? " now" : "") + '"><span class="t">' + (toute ? "Journée" : enCours ? "En cours" : hm(e.s)) + '</span><span class="n">' + esc(e.n) + '</span></div>';
+          budget -= 54;
+        }
+      } catch (err) {
+        _iterator2.e(err);
+      } finally {
+        _iterator2.f();
+      }
+    };
+    for (_iterator.s(); !(_step = _iterator.n()).done;) {
+      if (_loop2()) break;
+    }
+  } catch (err) {
+    _iterator.e(err);
+  } finally {
+    _iterator.f();
+  }
+  $("calB").innerHTML = html || '<div class="vide">' + (calErr ? "Calendrier indisponible…" : "Rien de prévu prochainement.") + '</div>';
+}
+function renderRem() {
+  if (rappels === null) {
+    $("remB").innerHTML = '<div class="vide">' + (remErr ? "Rappels non connectés" : "Chargement…") + '</div>';
+    return;
+  }
+  $("remL").textContent = "Rappels" + (rappels.length ? " · " + rappels.length : "");
+  var vus = rappels.slice(0, 5);
+  $("remB").innerHTML = rappels.length ? vus.map(function (r) {
+    return '<div class="rm"><i></i><span>' + esc(r) + '</span></div>';
+  }).join("") + (rappels.length > 5 ? '<div class="more">+ ' + (rappels.length - 5) + ' autre' + (rappels.length - 5 > 1 ? "s" : "") + '</div>' : "") : '<div class="vide">Tout est fait.</div>';
+}
+function loadRem() {
+  return _loadRem.apply(this, arguments);
+}
+function _loadRem() {
+  _loadRem = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+    var res, l;
+    return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+      while (1) switch (_context4.prev = _context4.next) {
+        case 0:
+          _context4.prev = 0;
+          _context4.next = 3;
+          return fetch(CFG.wk + "/rappels");
+        case 3:
+          res = _context4.sent;
+          if (res.ok) {
+            _context4.next = 6;
+            break;
+          }
+          throw new Error("HTTP " + res.status);
+        case 6:
+          _context4.next = 8;
+          return res.json();
+        case 8:
+          l = _context4.sent;
+          if (!(!Array.isArray(l) || l.some(function (x) {
+            return typeof x !== "string" || x.indexOf("BEGIN:VCALENDAR") === 0;
+          }))) {
+            _context4.next = 11;
+            break;
+          }
+          throw new Error("réponse inattendue");
+        case 11:
+          remErr = false;
+          if (JSON.stringify(l) !== JSON.stringify(rappels)) {
+            rappels = l;
+            renderRem();
+          }
+          _context4.next = 20;
+          break;
+        case 15:
+          _context4.prev = 15;
+          _context4.t0 = _context4["catch"](0);
+          console.warn("Rappels indisponibles :", _context4.t0);
+          remErr = true;
+          if (rappels === null) renderRem();
+        case 20:
+        case "end":
+          return _context4.stop();
+      }
+    }, _callee4, null, [[0, 15]]);
+  }));
+  return _loadRem.apply(this, arguments);
+}
+renderCal();
+renderRem();
+loadCal();
+loadRem();
+setInterval(loadCal, 300000);
+setInterval(renderCal, 60000);
+setInterval(loadRem, 60000);
+
+/* ───── Lecture en cours + paroles en sous-titres ───── */
+var sp = null,
+  spVu = 0,
+  spBase = null,
+  ambUrl = "";
+var positionSpotify = function positionSpotify() {
+  return spBase ? spBase.ms + (sp && sp.is_playing ? Date.now() - spBase.t : 0) : 0;
+};
+var imgDe = function imgDe(it) {
+  return it && it.album && it.album.images && it.album.images[0] && it.album.images[0].url || "";
+};
+var musiqueActive = function musiqueActive() {
+  return !!(sp && sp.item && (sp.is_playing || Date.now() - spVu < 300000));
+};
+function ambiance() {} // pas de teinte de fond sur la version rétro
+var lyr = {
+  cle: "",
+  lignes: [],
+  sync: false,
+  idx: -2
+};
+function parseLrc(s) {
+  return s.split("\n").map(function (l) {
+    var m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/);
+    return m ? {
+      t: +m[1] * 60 + parseFloat(m[2]),
+      texte: m[3]
+    } : null;
+  }).filter(function (x) {
+    return x && x.texte.trim() !== "";
+  });
+}
+function statutParoles(t) {
+  $("lyS").textContent = t;
+  $("ly1").textContent = "";
+  $("ly2").textContent = "";
+}
+function chargerParoles() {
+  return _chargerParoles.apply(this, arguments);
+}
+function _chargerParoles() {
+  _chargerParoles = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+    var it, q, r;
+    return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+      while (1) switch (_context5.prev = _context5.next) {
+        case 0:
+          it = sp && sp.item;
+          if (it) {
+            _context5.next = 3;
+            break;
+          }
+          return _context5.abrupt("return");
+        case 3:
+          if (!(lyr.cle === it.id)) {
+            _context5.next = 5;
+            break;
+          }
+          return _context5.abrupt("return");
+        case 5:
+          lyr = {
+            cle: it.id,
+            lignes: [],
+            sync: false,
+            idx: -2
+          };
+          statutParoles("Recherche des paroles…");
+          _context5.prev = 7;
+          q = "artist=" + encodeURIComponent(it.artists[0].name) + "&track=" + encodeURIComponent(it.name) + "&dur=" + Math.round(it.duration_ms / 1000);
+          _context5.next = 11;
+          return fetch(CFG.wk + "/paroles?" + q);
+        case 11:
+          _context5.next = 13;
+          return _context5.sent.json();
+        case 13:
+          r = _context5.sent;
+          if (!(lyr.cle !== it.id)) {
+            _context5.next = 16;
+            break;
+          }
+          return _context5.abrupt("return");
+        case 16:
+          if (r.synced) {
+            lyr.sync = true;
+            lyr.lignes = parseLrc(r.synced);
+            $("lyS").textContent = "";
+            majParoles();
+          } else statutParoles(r.instrumental ? "Instrumental" : r.plain ? "Paroles non synchronisées" : "Pas de paroles pour ce titre");
+          _context5.next = 22;
+          break;
+        case 19:
+          _context5.prev = 19;
+          _context5.t0 = _context5["catch"](7);
+          statutParoles("Paroles indisponibles");
+        case 22:
+        case "end":
+          return _context5.stop();
+      }
+    }, _callee5, null, [[7, 19]]);
+  }));
+  return _chargerParoles.apply(this, arguments);
+}
+function majParoles() {
+  if (!lyr.sync || !lyr.lignes.length) return;
+  var pos = positionSpotify() / 1000;
+  var i = -1;
+  for (var k = 0; k < lyr.lignes.length; k++) {
+    if (lyr.lignes[k].t <= pos) i = k;else break;
+  }
+  if (i === lyr.idx) return;
+  lyr.idx = i;
+  var a = $("ly1");
+  a.textContent = i >= 0 ? lyr.lignes[i].texte : "♪";
+  $("ly2").textContent = lyr.lignes[i + 1] ? lyr.lignes[i + 1].texte : "";
+  a.classList.remove("in");
+  void a.offsetWidth;
+  a.classList.add("in");
+}
+
+/* Onde de veille : des barres qui respirent (animation CSS uniquement), leur nombre suit la largeur */
+function construireOnde() {
+  var w = $("wave").clientWidth || 640,
+    n = Math.max(10, Math.floor(w / 15));
+  if ($("wave").dataset.n === String(n)) return;
+  $("wave").dataset.n = String(n);
+  var cols = ["#ff5c8a", "#ff9f1c", "#ffe14d", "#9be53d", "#1fb5cc", "#9a7bff"];
+  $("wave").innerHTML = Array.from({
+    length: n
+  }, function (_, k) {
+    return '<i class="e' + k % 4 + '" style="background:' + cols[k % 6] + ';animation-duration:' + (1.6 + k * .37 % 1.8).toFixed(2) + 's;animation-delay:-' + (k * .29 % 3).toFixed(2) + 's"></i>';
+  }).join("");
+}
+construireOnde();
+function majMusique() {
+  var m = musiqueActive(),
+    st = $("stage");
+  st.classList.toggle("paused", !!(m && !sp.is_playing));
+  st.classList.toggle("idle", !m);
+  if (m) {
+    var u = imgDe(sp.item);
+    texteDefilant("tT", sp.item.name);
+    texteDefilant("aT", sp.item.artists.map(function (a) {
+      return a.name;
+    }).join(", "));
+    $("cv").style.backgroundImage = u ? "url(" + u + ")" : "";
+    ambiance(u);
+    $("npDev").textContent = (sp.is_playing ? "En lecture" : "En pause") + (sp.device ? " · " + sp.device.name : "");
+    chargerParoles();
+  } else {
+    $("cv").style.backgroundImage = "";
+    ambiance("");
+    lyr = {
+      cle: "",
+      lignes: [],
+      sync: false,
+      idx: -2
+    };
+    $("lyS").textContent = "";
+    $("ly1").textContent = "";
+    $("ly2").textContent = "";
+    $("npDev").textContent = "Spotify · en attente";
+  }
+}
+function renderSpotify(d) {
+  if (d && d.item) {
+    sp = d;
+    if (d.is_playing) spVu = Date.now();
+    spBase = {
+      ms: d.progress_ms || 0,
+      t: Date.now()
+    };
+  } else sp = null;
+  majMusique();
+}
+function loadSpotify() {
+  return _loadSpotify.apply(this, arguments);
+}
+function _loadSpotify() {
+  _loadSpotify = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+    return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+      while (1) switch (_context6.prev = _context6.next) {
+        case 0:
+          _context6.prev = 0;
+          _context6.t0 = renderSpotify;
+          _context6.next = 4;
+          return fetch(CFG.wk + "/spotify");
+        case 4:
+          _context6.next = 6;
+          return _context6.sent.json();
+        case 6:
+          _context6.t1 = _context6.sent;
+          (0, _context6.t0)(_context6.t1);
+          _context6.next = 12;
+          break;
+        case 10:
+          _context6.prev = 10;
+          _context6.t2 = _context6["catch"](0);
+        case 12:
+        case "end":
+          return _context6.stop();
+      }
+    }, _callee6, null, [[0, 10]]);
+  }));
+  return _loadSpotify.apply(this, arguments);
+}
+function tickMusique() {
+  if (!musiqueActive()) return;
+  var dur = sp.item.duration_ms,
+    cur = Math.min(dur, positionSpotify());
+  $("pF").style.width = (dur ? cur / dur * 100 : 0) + "%";
+  $("pC").textContent = fmtT(cur);
+  $("pD").textContent = fmtT(dur);
+  majParoles();
+}
+majMusique();
+loadSpotify();
+setInterval(loadSpotify, 3000);
+setInterval(tickMusique, 500);
+
+/* ───── Imprimante + minuteur de refroidissement (armé tout seul, 15 min après la fin) ───── */
+var REFROID = 15;
+var bbDernier = null,
+  minuteur = null,
+  alarmeTimer = 0;
+try {
+  minuteur = JSON.parse(localStorage.getItem("minuteurBambu") || "null");
+} catch (_) {}
+var sauveMinuteur = function sauveMinuteur() {
+  try {
+    minuteur ? localStorage.setItem("minuteurBambu", JSON.stringify(minuteur)) : localStorage.removeItem("minuteurBambu");
+  } catch (_) {}
+};
+function etatBambu(d) {
+  var st = d && d.state ? String(d.state).toUpperCase() : "";
+  return {
+    st,
+    actif: ["RUNNING", "PREPARE", "PAUSE"].includes(st) && typeof d.progress === "number",
+    fini: st === "FINISH"
+  };
+}
+function texteMinuteur() {
+  $("bbT").textContent = minuteur ? "Refroid. " + fmtReste(minuteur.fin - Date.now()) : "";
+}
+function majMinuteur(d) {
+  bbDernier = d;
+  var _etatBambu = etatBambu(d),
+    st = _etatBambu.st,
+    actif = _etatBambu.actif;
+  if (!minuteur && actif) {
+    minuteur = {
+      fin: Date.now() + ((d.remaining_min || 0) + REFROID) * 60000,
+      suivi: true,
+      termine: 0
+    };
+    sauveMinuteur();
+  }
+  if (minuteur && minuteur.suivi) {
+    if (actif) {
+      minuteur.fin = Date.now() + ((d.remaining_min || 0) + REFROID) * 60000;
+      sauveMinuteur();
+    } else if (["FINISH", "FAILED", "IDLE"].includes(st)) {
+      minuteur.termine = Date.now();
+      minuteur.fin = Date.now() + REFROID * 60000;
+      minuteur.suivi = false;
+      sauveMinuteur();
+    }
+  }
+  texteMinuteur();
+}
+function sonner() {
+  $("alarme").classList.add("on");
+  alarmeTimer = setTimeout(arreterAlarme, 120000);
+}
+function arreterAlarme() {
+  clearTimeout(alarmeTimer);
+  $("alarme").classList.remove("on");
+  minuteur = null;
+  sauveMinuteur();
+  texteMinuteur();
+}
+setInterval(function () {
+  if (!minuteur) return;
+  if (Date.now() >= minuteur.fin && !$("alarme").classList.contains("on")) sonner();else texteMinuteur();
+}, 1000);
+function renderBambu(d) {
+  var _etatBambu2 = etatBambu(d),
+    st = _etatBambu2.st,
+    actif = _etatBambu2.actif,
+    fini = _etatBambu2.fini;
+  var libelles = {
+    PREPARE: "Préparation",
+    SLICING: "Préparation",
+    PAUSE: "En pause",
+    FINISH: "Terminée",
+    FAILED: "Échec",
+    IDLE: "Au repos"
+  };
+  var joignable = !!d && st !== "" && !["OFFLINE", "ERROR", "AUTH_ERROR"].includes(st);
+  var prog = actif ? Math.min(100, Math.max(0, d.progress)) : joignable && fini ? 100 : 0;
+  $("bbF").style.width = prog + "%";
+  var P = $("bbP");
+  P.textContent = actif ? Math.round(prog) + "%" : joignable ? libelles[st] || "Au repos" : "Hors ligne";
+  P.className = actif ? "" : "lbl";
+  var m = d && d.remaining_min;
+  $("bbE1").textContent = actif ? m > 0 ? "Reste " + (m >= 60 ? Math.floor(m / 60) + "H" + pad(m % 60) : m + " min") : "Bientôt fini" : "";
+  texteDefilant("bbN", joignable ? d.name || (actif ? "Impression en cours" : "Aucune impression") : "Imprimante injoignable");
+  majMinuteur(d);
+}
+function loadBambu() {
+  return _loadBambu.apply(this, arguments);
+}
+function _loadBambu() {
+  _loadBambu = _asyncToGenerator(/*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+    return _regeneratorRuntime().wrap(function _callee7$(_context7) {
+      while (1) switch (_context7.prev = _context7.next) {
+        case 0:
+          _context7.prev = 0;
+          _context7.t0 = renderBambu;
+          _context7.next = 4;
+          return fetch(CFG.wk + "/bambu");
+        case 4:
+          _context7.next = 6;
+          return _context7.sent.json();
+        case 6:
+          _context7.t1 = _context7.sent;
+          (0, _context7.t0)(_context7.t1);
+          _context7.next = 13;
+          break;
+        case 10:
+          _context7.prev = 10;
+          _context7.t2 = _context7["catch"](0);
+          renderBambu(null);
+        case 13:
+        case "end":
+          return _context7.stop();
+      }
+    }, _callee7, null, [[0, 10]]);
+  }));
+  return _loadBambu.apply(this, arguments);
+}
+loadBambu();
+setInterval(loadBambu, 10000);
+
+/* ───── Plein écran (cache la barre d'adresse) : OK / Entrée / Espace / F sur la télécommande, ou un clic ───── */
+function estPlein() {
+  return !!(document.fullscreenElement || document.webkitFullscreenElement);
+}
+function majHintFs() {
+  $("hintFs").style.display = estPlein() ? "none" : "block";
+}
+function pleinEcran() {
+  try {
+    if (estPlein()) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      var el = document.documentElement,
+        f = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (f) {
+        var p = f.call(el);
+        if (p && p.catch) p.catch(function () {});
+      }
+    }
+  } catch (_) {}
+}
+addEventListener("keydown", function (e) {
+  if (e.key === "Enter" || e.key === " " || e.key === "f" || e.key === "F" || e.keyCode === 13) pleinEcran();
+});
+addEventListener("click", function (e) {
+  if (e && e.target && e.target.closest && e.target.closest("#act-badge,#act-panel")) return;
+  pleinEcran();
+}); // le clic sur la pastille d'activité n'active pas le plein écran
+addEventListener("fullscreenchange", majHintFs);
+addEventListener("webkitfullscreenchange", majHintFs);
+setTimeout(function () {
+  if (!estPlein()) $("hintFs").style.opacity = ".35";
+}, 20000);
+try {
+  navigator.wakeLock && navigator.wakeLock.request("screen").catch(function () {});
+} catch (_) {}
+/* La page tourne 24 h/24 : elle se recharge toute seule toutes les 6 heures */
+var demarre = Date.now();
+setInterval(function () {
+  if (Date.now() - demarre > 6 * 36e5) location.reload();
+}, 60000);
+</script>
+</body>
+</html>
