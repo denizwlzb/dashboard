@@ -1,0 +1,37 @@
+#!/bin/zsh
+# Envoie le niveau de batterie de ce Mac au dashboard toutes les 5 minutes.
+# Utilisation :  curl -fsSL https://denizwlzb.github.io/dashboard/batterie-mac | sudo zsh -s JETON [NomDeLAppareil]
+[ "$(id -u)" -eq 0 ] || { echo "À lancer avec sudo."; exit 1; }
+TOKEN="$1"; NOM="${2:-MacBook}"
+[ -n "$TOKEN" ] || { echo "Il manque le jeton : ... | sudo zsh -s JETON"; exit 1; }
+mkdir -p /usr/local/bin /usr/local/etc
+printf '%s' "$TOKEN" > /usr/local/etc/batterie-mac.token
+chmod 600 /usr/local/etc/batterie-mac.token
+
+cat > /usr/local/bin/batterie-mac.sh <<'EOS'
+#!/bin/zsh
+NOM="__NOM__"
+L=$(/usr/bin/pmset -g batt)
+NIV=$(echo "$L" | /usr/bin/grep -Eo '[0-9]+%' | /usr/bin/head -1 | /usr/bin/tr -d '%')
+[ -n "$NIV" ] || exit 0            # Mac sans batterie (iMac, Mac mini) : rien à envoyer
+if echo "$L" | /usr/bin/grep -q "AC Power"; then CH=1; else CH=0; fi
+/usr/bin/curl -fsS -m 25 -X POST -H "Authorization: Bearer $(/bin/cat /usr/local/etc/batterie-mac.token)" "https://cal-k7x92mqp4v.deniz-walzberg.workers.dev/batteries?appareil=${NOM// /%20}&niveau=$NIV&charge=$CH"
+EOS
+/usr/bin/sed -i '' "s/__NOM__/${NOM}/" /usr/local/bin/batterie-mac.sh
+chmod 755 /usr/local/bin/batterie-mac.sh
+
+cat > /Library/LaunchDaemons/local.batterie-mac.plist <<'EOP'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>local.batterie-mac</string>
+<key>ProgramArguments</key><array><string>/bin/zsh</string><string>/usr/local/bin/batterie-mac.sh</string></array>
+<key>RunAtLoad</key><true/>
+<key>StartInterval</key><integer>300</integer>
+</dict></plist>
+EOP
+chown root:wheel /Library/LaunchDaemons/local.batterie-mac.plist; chmod 644 /Library/LaunchDaemons/local.batterie-mac.plist
+launchctl unload /Library/LaunchDaemons/local.batterie-mac.plist 2>/dev/null
+launchctl load -w /Library/LaunchDaemons/local.batterie-mac.plist
+echo "Premier envoi :"; /bin/zsh /usr/local/bin/batterie-mac.sh; echo
+echo "Installé : « ${NOM} » enverra sa batterie toutes les 5 minutes."
