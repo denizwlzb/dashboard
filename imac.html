@@ -3,137 +3,118 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b6e7c">
+<meta name="theme-color" content="#15100e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>test dashboard · rétro</title>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-html,body{height:100%;overflow:hidden}
-body{background:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.9px) 0 0/24px 24px,#0b6e7c;font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;color:#111;cursor:default}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1040px;-webkit-transform-origin:0 0;transform-origin:0 0}
+html,body{height:100%;margin:0;overflow:hidden;background:#15100e}
+*{box-sizing:border-box}
+body{font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;color:#eadfc8;cursor:default}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;-webkit-transform-origin:0 0;transform-origin:0 0}
+#stage div,#stage svg{position:absolute}
+#stage span,#stage b,#stage small,#stage i{position:static}
 
-/* barre de menus façon Mac OS 8 */
-#menu{position:fixed;left:0;top:0;right:0;height:34px;background:#fbf7ea;border-bottom:3px solid #111;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;line-height:31px;letter-spacing:.08em;padding:0 14px;z-index:20;white-space:nowrap}
-#menu .rb{display:inline-block;width:16px;height:16px;vertical-align:-2px;margin-right:12px;border:2px solid #111;background:linear-gradient(180deg,#ff5c8a 0,#ff5c8a 17%,#ff9f1c 17%,#ff9f1c 34%,#ffe14d 34%,#ffe14d 50%,#9be53d 50%,#9be53d 67%,#1fb5cc 67%,#1fb5cc 84%,#9a7bff 84%,#9a7bff 100%)}
-#menu b{margin-right:26px}
-#menu .mi{margin-right:22px}
-#menuDate{position:absolute;right:16px;top:0}
+/* haut : cadre crème avec le planétaire-horloge */
+#frame{left:36px;top:36px;width:640px;height:434px;background:#eadfc8;border-radius:64px}
+#orr{left:26px;top:26px;width:588px;height:382px;background:#15100e;border-radius:44px;overflow:hidden}
+#orr svg{left:0;top:0}
+#orTicks line{stroke:#eadfc8;stroke-opacity:.55;stroke-width:2}
 
-/* fenêtres Platinum, version moderne : coins nets, ombre dure, barres de titre en rayures colorées */
-.win{position:absolute;background:#d6d6d6;border:3px solid #111;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #9b9b9b,9px 9px 0 rgba(0,0,0,.38);animation:pop .5s ease-out both}
-@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-.tb{position:absolute;left:0;top:0;right:0;height:38px;border-bottom:3px solid #111}
-.c1{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#ffb3c9 2px,#ffb3c9 4px)}
-.c2{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#ffd29a 2px,#ffd29a 4px)}
-.c3{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#fff0a0 2px,#fff0a0 4px)}
-.c4{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#c8f09a 2px,#c8f09a 4px)}
-.c5{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#9fe3ee 2px,#9fe3ee 4px)}
-.c6{background:repeating-linear-gradient(180deg,#fff 0,#fff 2px,#d4c4ff 2px,#d4c4ff 4px)}
-.ttl{position:absolute;left:50%;top:50%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);background:#d6d6d6;padding:3px 16px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:19px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.cl,.zm{position:absolute;top:7px;width:20px;height:20px;border:3px solid #111;background:#fff}
-.cl{left:10px}
-.zm{right:10px}
-.zm:after{content:"";position:absolute;left:2px;top:2px;width:8px;height:8px;border:2px solid #111}
-.bd{position:absolute;left:0;right:0;top:38px;bottom:0;padding:14px 18px;background:#fbf7ea;overflow:hidden}
-.mono{font-family:"Space Mono","Monaco","Courier New",monospace}
+/* petites cases d'information */
+.tile{top:36px;height:76px;padding:12px 20px 0;background:#a69a85;color:#15100e;border-radius:0 0 28px 28px;white-space:nowrap;overflow:hidden}
+.tile small{display:block;font-size:19px;font-weight:500;opacity:.7;line-height:22px}
+.tile b{display:block;font-size:32px;font-weight:700;line-height:38px}
+.tile.plain{background:none;color:#eadfc8;padding-left:0}
+#tl1{left:700px;width:240px}
+#tl2{left:958px;width:190px}
+#tl3{left:1164px;width:190px}
+#tl4{left:1370px;width:514px}
 
-/* horloge LED ambre sur fond noir, avec lignes de balayage */
-.bd.led{background:#150c03;padding:0}
-.bd.led:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,0) 3px,rgba(0,0,0,.28) 3px,rgba(0,0,0,.28) 4px);pointer-events:none}
-#led{position:absolute;left:34px;top:18px}
-#ledS{position:absolute;right:30px;top:114px}
-#led svg,#ledS svg,#wxT svg{-webkit-filter:drop-shadow(0 0 7px rgba(255,176,0,.55));filter:drop-shadow(0 0 7px rgba(255,176,0,.55))}
-.pts{-webkit-animation:blink 1s steps(1) infinite;animation:blink 1s steps(1) infinite}
-@-webkit-keyframes blink{50%{opacity:.15}}
-@keyframes blink{50%{opacity:.15}}
-#dateTxt{position:absolute;left:34px;top:176px;color:#ffb000;font-weight:700;font-size:36px;text-transform:capitalize;line-height:44px}
-#hello{position:absolute;left:34px;top:224px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;color:rgba(255,176,0,.6);letter-spacing:.1em;text-transform:uppercase}
+/* grand affichage de l'heure */
+#bigT{left:688px;top:100px;font-size:232px;font-weight:700;line-height:232px;letter-spacing:-.05em;color:#eadfc8;white-space:nowrap}
+#bigL{left:700px;top:326px;font-size:26px;font-weight:500;color:#a69a85;white-space:nowrap}
+#wxT3{left:700px;top:364px;font-size:70px;font-weight:700;color:#a69a85;line-height:76px;white-space:nowrap}
+#wxT3 span{margin-right:30px}
+#wxSys{left:700px;top:440px;font-size:34px;font-weight:700;color:#a69a85;line-height:38px;white-space:nowrap}
 
-/* semaine : petites pages de calendrier */
-#week{position:absolute;left:14px;right:14px;top:10px;bottom:10px}
-.wk{float:left;width:14.28%;height:100%;padding-right:8px;position:relative}
-.wk small,.wk b{display:block;border:3px solid #111}
-.wk small{height:30px;line-height:25px;text-align:center;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;letter-spacing:.08em;background:#ff5c8a;color:#fff;border-bottom:0}
-.wk b{height:calc(100% - 30px);background:#fff;text-align:center;font-weight:700;font-size:44px;line-height:70px}
-.wk .dot{position:absolute;right:16px;bottom:10px;width:14px;height:14px;background:#9be53d;border:2.5px solid #111}
-.wk.past{opacity:.45}
-.wk.now small{background:#111;color:#ffe14d}
-.wk.now b{background:#ffe14d}
+/* anneaux */
+#donut{left:1380px;top:116px;width:504px;height:360px}
 
-/* imprimante : barre de chargement épaisse */
-#bbNW{position:absolute;left:18px;top:10px;width:470px;height:46px;overflow:hidden;white-space:nowrap}
-#bbN{display:inline-block;font-weight:700;font-size:34px;line-height:46px}
-#bbP{position:absolute;right:18px;top:4px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:46px;line-height:56px;color:#111}
-#bbP.lbl{font-size:22px;line-height:56px}
-#bbTr{position:absolute;left:18px;right:18px;top:64px;height:30px;border:3px solid #111;background:#fff;padding:3px}
-#bbF{height:100%;width:0;background:repeating-linear-gradient(90deg,#ff5c8a 0,#ff5c8a 14px,rgba(255,92,138,0) 14px,rgba(255,92,138,0) 18px);-webkit-transition:width 1s linear;transition:width 1s linear}
-#bbE{position:absolute;left:18px;right:18px;top:102px;font-size:20px;font-weight:700;white-space:nowrap}
-#bbT{margin-left:16px;background:#111;color:#ffe14d;padding:0 8px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px}
+/* bas : grand panneau crème */
+#panel{left:36px;top:490px;width:1848px;height:554px;background:#eadfc8;border-radius:64px}
+#code{left:880px;top:506px;font-size:26px;font-weight:500;color:#15100e;letter-spacing:.06em}
+#wkLbl{left:56px;top:516px;font-size:24px;font-weight:500;color:#15100e}
+#week{left:36px;top:556px;width:176px}
+.wb{position:relative;height:60px;margin-bottom:8px;background:#ddd0b3;color:#15100e;font-size:28px;font-weight:700;line-height:60px;padding-left:20px;white-space:nowrap}
+.wb.past{background:#a69a85}
+.wb.now{background:#f0536a}
+.wb i{position:absolute;right:16px;top:21px;width:18px;height:18px;border-radius:9px;background:#15100e}
+#inset{left:226px;top:548px;width:1640px;height:478px;background:#15100e;border-radius:72px}
 
-/* salle : barres comme des piles */
-#gymB{position:absolute;left:24px;bottom:0;width:270px;height:150px}
-#gymB i{float:left;display:block;width:76px;height:20%;margin:0 14px 0 0;margin-top:0;border:3px solid #111;border-bottom:0;background:#e5dfc8;-webkit-transition:height 1.2s,background .6s;transition:height 1.2s,background .6s;position:relative;top:130px}
-#gymB i.on{background:#9be53d}
-#gymM{position:absolute;left:320px;top:14px;right:16px}
-#gymM div{margin-bottom:10px}
-#gymM .a1{font-weight:700;font-size:30px;line-height:34px}
-#gymM .mono{font-size:17px;line-height:24px;text-transform:uppercase;color:#444}
+/* pilules */
+.pill{top:566px;height:442px;border-radius:90px;overflow:hidden;color:#15100e}
+.pl{left:0;right:0;top:46px;text-align:center;font-size:23px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+#p1{left:246px;width:180px;background:#ee7b53}
+#p2{left:442px;width:360px;background:#f4bf5c}
+#p3{left:818px;width:300px;background:#eadfc8}
+#p4{left:1134px;width:150px;background:#a69a85}
+#gCount{left:0;right:0;top:92px;text-align:center;font-size:104px;font-weight:700;line-height:104px;white-space:nowrap}
+#gCount small{display:block;font-size:22px;font-weight:500;line-height:28px}
+.mors{left:0;right:0;top:238px;text-align:center;font-size:26px;letter-spacing:.2em;font-weight:700}
+#gymM{left:16px;right:16px;top:272px;text-align:center}
+#gymM .a1{font-size:22px;font-weight:700;line-height:26px}
+#gymM .b1{font-size:17px;line-height:22px;margin-top:8px;opacity:.75}
+#calB,#remB{left:26px;right:26px;top:100px;bottom:62px;overflow:hidden}
+.dh{height:28px;margin-top:6px;font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:30px;opacity:.7;white-space:nowrap}
+.ev{height:54px;border-top:2px solid rgba(21,16,14,.3);overflow:hidden;white-space:nowrap}
+.dh+.ev{border-top:0}
+.ev .t{display:inline-block;width:84px;vertical-align:middle;font-size:21px;font-weight:700;line-height:52px}
+.ev .n{display:inline-block;vertical-align:middle;width:calc(100% - 90px);font-size:26px;font-weight:700;line-height:52px;overflow:hidden;text-overflow:ellipsis}
+.ev.now{background:#15100e;color:#f4bf5c;border-top:0;border-radius:14px;padding-left:10px}
+.vide{font-size:24px;font-weight:500;padding-top:18px;opacity:.7}
+.rm{height:54px;border-top:2px solid rgba(21,16,14,.3);overflow:hidden;white-space:nowrap}
+.rm:first-child{border-top:0}
+.rm i{display:inline-block;vertical-align:middle;width:20px;height:20px;border:3px solid #15100e;border-radius:6px;margin-right:14px}
+.rm span{display:inline-block;vertical-align:middle;width:calc(100% - 40px);font-size:26px;font-weight:700;line-height:52px;overflow:hidden;text-overflow:ellipsis}
+.more{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:12px;opacity:.7}
+#hrsList{left:18px;right:18px;top:100px}
+.hh{height:56px;border-top:2px solid rgba(21,16,14,.3);white-space:nowrap;text-align:center}
+.hh:first-child{border-top:0}
+.hh b{display:inline-block;font-size:22px;font-weight:500;line-height:54px;margin-right:12px}
+.hh span{display:inline-block;font-size:28px;font-weight:700;line-height:54px}
 
-/* météo */
-#wxT{position:absolute;left:24px;top:10px}
-#wxIco{position:absolute;left:262px;top:14px;width:110px;height:110px}
-#wxIco svg{width:110px;height:110px;display:block}
-#wxC{position:absolute;left:24px;top:142px;font-weight:700;font-size:34px;line-height:40px;width:370px}
-#wxHL{position:absolute;left:24px;top:190px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:22px;font-weight:700}
-#wxSun{position:absolute;left:24px;top:224px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:17px;color:#555}
-#wxDiv{position:absolute;left:402px;top:14px;bottom:14px;width:0;border-left:3px dotted #111}
-#hrs{position:absolute;left:420px;top:4px;width:648px;height:250px}
-#hrs .ch{position:absolute;left:0;top:34px}
-.hi{position:absolute;top:0;width:34px;height:34px}
-.wi{display:block;width:34px;height:34px}
-
-/* agenda et rappels */
-#calB,#remB{position:absolute;left:10px;right:10px;top:10px;bottom:10px;overflow:hidden}
-.dh{height:28px;margin-top:6px;background:#111;color:#fbf7ea;padding:0 10px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;line-height:30px;letter-spacing:.1em;text-transform:uppercase}
-.ev{height:54px;border-bottom:2px dotted #8a8470;overflow:hidden;white-space:nowrap}
-.ev .t{display:inline-block;width:116px;vertical-align:middle;font-family:"Space Mono","Monaco","Courier New",monospace;font-weight:700;font-size:18px;line-height:54px;padding-left:6px}
-.ev .n{display:inline-block;vertical-align:middle;width:calc(100% - 124px);font-weight:700;font-size:28px;line-height:54px;overflow:hidden;text-overflow:ellipsis}
-.ev.now{background:#ffe14d}
-.vide{font-size:26px;color:#666;padding:16px 8px}
-.rm{height:54px;border-bottom:2px dotted #8a8470;overflow:hidden;white-space:nowrap}
-.rm i{display:inline-block;vertical-align:middle;width:22px;height:22px;border:3px solid #111;background:#fff;margin:0 16px 0 6px}
-.rm span{display:inline-block;vertical-align:middle;width:calc(100% - 60px);font-weight:700;font-size:28px;line-height:54px;overflow:hidden;text-overflow:ellipsis}
-.more{font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:15px;letter-spacing:.1em;color:#555;padding:12px 8px;text-transform:uppercase}
-
-/* lecteur */
-#cov{position:absolute;left:16px;top:14px;width:124px;height:124px;border:3px solid #111;background:#e5dfc8;box-shadow:5px 5px 0 rgba(0,0,0,.3)}
-#cv{position:absolute;left:0;top:0;width:100%;height:100%;background:center/cover}
-#npL{position:absolute;left:162px;top:8px;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;letter-spacing:.08em;color:#555;text-transform:uppercase;white-space:nowrap}
-#npL i{display:inline-block;width:10px;height:10px;background:#ff5c8a;border:2px solid #111;margin-right:8px;-webkit-animation:blink 1.4s steps(1) infinite;animation:blink 1.4s steps(1) infinite}
-.paused #npL i{-webkit-animation:none;animation:none;background:#bbb}
-#tW{position:absolute;left:162px;top:30px;width:516px;height:44px;overflow:hidden;white-space:nowrap}
-#tT{display:inline-block;font-weight:700;font-size:34px;line-height:44px}
-#aW{position:absolute;left:162px;top:76px;width:516px;height:32px;overflow:hidden;white-space:nowrap}
-#aT{display:inline-block;font-weight:500;font-size:24px;line-height:32px;color:#444}
+/* blocs de droite */
+#b1{left:1300px;top:566px;width:546px;height:200px;background:#a69a85;border-radius:40px;overflow:hidden;color:#15100e}
+#b2{left:1300px;top:782px;width:360px;height:226px;background:#f0536a;border-radius:40px;overflow:hidden;color:#15100e}
+#b3{left:1676px;top:782px;width:170px;height:226px;background:#eadfc8;border-radius:40px;overflow:hidden;color:#15100e;text-align:center}
+.bt{left:24px;top:18px;font-size:21px;font-weight:500;white-space:nowrap}
+#b3 .bt{left:0;right:0}
+#npL{left:164px;top:18px;font-size:19px;font-weight:500;white-space:nowrap;opacity:.8}
+#cov{left:24px;top:26px;width:124px;height:124px;border-radius:26px;background:#8f8470;overflow:hidden}
+#cv{left:0;top:0;width:124px;height:124px;background:center/cover}
+#tW{left:164px;top:46px;width:358px;height:46px;overflow:hidden;white-space:nowrap}
+#tT{display:inline-block;font-size:36px;font-weight:700;line-height:46px}
+#aW{left:164px;top:94px;width:358px;height:34px;overflow:hidden;white-space:nowrap}
+#aT{display:inline-block;font-size:25px;font-weight:500;line-height:34px;opacity:.75}
 .defile{-webkit-animation:defile 8s linear infinite alternate;animation:defile 8s linear infinite alternate}
 @-webkit-keyframes defile{0%,12%{-webkit-transform:translateX(0)}88%,100%{-webkit-transform:translateX(-120px)}}
 @keyframes defile{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-120px)}}
 .paused #tT,.paused #aT{-webkit-animation-play-state:paused;animation-play-state:paused}
-#pT{position:absolute;left:162px;top:116px;width:516px;height:18px;border:3px solid #111;background:#fff;padding:2px}
-#pF{height:100%;width:0;background:repeating-linear-gradient(90deg,#1fb5cc 0,#1fb5cc 8px,rgba(31,181,204,0) 8px,rgba(31,181,204,0) 11px)}
-#pC,#pD{position:absolute;top:136px;font-size:13px;color:#555}
-#pC{left:162px}
-#pD{right:20px}
-#ly1{position:absolute;left:162px;top:148px;width:516px;height:22px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:700;font-size:19px;line-height:22px}
+#pT{left:164px;top:138px;width:358px;height:14px;background:rgba(21,16,14,.22);border-radius:7px;overflow:hidden}
+#pF{left:0;top:0;height:14px;width:0;background:#15100e;border-radius:7px}
+#pC,#pD{top:154px;font-size:15px;font-weight:500;opacity:.75}
+#pC{left:164px}
+#pD{left:420px;width:102px;text-align:right}
+#ly1{left:24px;top:162px;width:498px;height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:21px;font-weight:700;line-height:26px}
 #ly2{display:none}
-#lyS{position:absolute;left:162px;top:150px;font-size:12px;color:#777}
-#wave{display:none;position:absolute;left:16px;right:16px;top:38px;height:110px}
-#wave i{float:left;display:block;width:9px;height:100%;margin-right:6px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(.1);transform:scaleY(.1)}
+#lyS{left:24px;top:166px;font-size:15px;opacity:.7}
+#wave{display:none;left:24px;top:56px;width:498px;height:116px}
+#wave i{float:left;display:block;width:8px;height:100%;margin-right:6px;background:#15100e;border-radius:4px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(.1);transform:scaleY(.1)}
 .idle #wave{display:block}
 .idle #cov,.idle #tW,.idle #aW,.idle #pT,.idle #pC,.idle #pD,.idle #ly1,.idle #lyS{display:none}
-.idle #npL{top:10px}
+.idle #npL{left:24px}
 #wave .e0{-webkit-animation:e0 1.9s ease-in-out infinite alternate;animation:e0 1.9s ease-in-out infinite alternate}
 #wave .e1{-webkit-animation:e1 1.5s ease-in-out infinite alternate;animation:e1 1.5s ease-in-out infinite alternate}
 #wave .e2{-webkit-animation:e2 2.3s ease-in-out infinite alternate;animation:e2 2.3s ease-in-out infinite alternate}
@@ -146,64 +127,82 @@ body{background:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 1.9px) 0
 @keyframes e1{from{transform:scaleY(.12)}to{transform:scaleY(.7)}}
 @keyframes e2{from{transform:scaleY(.1)}to{transform:scaleY(.95)}}
 @keyframes e3{from{transform:scaleY(.15)}to{transform:scaleY(.55)}}
+#bbP{left:24px;top:40px;font-size:92px;font-weight:700;line-height:92px;letter-spacing:-.03em;white-space:nowrap}
+#bbP.lbl{font-size:34px;line-height:92px;letter-spacing:0}
+#bbNW{left:24px;top:136px;width:312px;height:34px;overflow:hidden;white-space:nowrap}
+#bbN{display:inline-block;font-size:26px;font-weight:700;line-height:34px}
+#bbE{left:24px;top:172px;font-size:19px;font-weight:500;white-space:nowrap}
+#bbT{margin-left:12px;background:#15100e;color:#f0536a;padding:1px 8px;border-radius:10px;font-weight:700}
+#bbTr{left:24px;top:202px;width:312px;height:12px;background:rgba(21,16,14,.22);border-radius:6px;overflow:hidden}
+#bbF{left:0;top:0;height:12px;width:0;background:#15100e;border-radius:6px;-webkit-transition:width 1s linear;transition:width 1s linear}
+#wxIco{left:30px;top:44px;width:110px;height:110px}
+#wxIco svg{display:block;width:110px;height:110px}
+#wxCond{left:8px;right:8px;top:168px;font-size:25px;font-weight:700;line-height:28px;text-align:center}
 
-/* icônes du bureau (décor) */
-.ico{position:absolute;width:150px;text-align:center;color:#fff;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:14px;letter-spacing:.06em;text-shadow:2px 2px 0 #000}
-.ico svg{display:block;margin:0 auto 8px}
-
-/* alarme, erreur, indication plein écran */
-#alarme{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#111;display:none;text-align:center}
+/* alarme, erreur, plein écran */
+#alarme{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#15100e;display:none;text-align:center}
 #alarme.on{display:block}
 #alarme div{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
-#alarme b{display:block;font-family:"Silkscreen","Monaco","Courier New",monospace;font-weight:400;font-size:120px;line-height:130px;color:#ffe14d;text-shadow:7px 7px 0 #ff5c8a;text-transform:uppercase}
-#alarme span{display:block;margin-top:30px;font-size:30px;color:#fbf7ea}
-#erreur{position:fixed;left:50%;top:44px;margin-left:-300px;width:600px;z-index:60;background:#ff5c8a;color:#111;border:3px solid #111;padding:10px 16px;font-family:"Space Mono","Monaco","Courier New",monospace;font-size:15px}
-#hintFs{position:fixed;right:16px;bottom:10px;z-index:15;font-family:"Silkscreen","Monaco","Courier New",monospace;font-size:12px;letter-spacing:.08em;color:#fff;opacity:.8;text-shadow:1px 1px 0 #000}
+#alarme b{display:block;font-size:200px;font-weight:700;line-height:190px;color:#f0536a;letter-spacing:-.04em}
+#alarme span{display:block;margin-top:34px;font-size:34px;font-weight:500;color:#eadfc8}
+#erreur{position:fixed;left:50%;top:12px;margin-left:-300px;width:600px;z-index:60;background:#f0536a;color:#15100e;padding:10px 16px;border-radius:16px;font-size:16px;font-weight:700}
+#npDev,#bbE1,#bbT,#bbP.lbl{text-transform:lowercase}
+#hintFs{position:fixed;right:18px;bottom:12px;z-index:15;font-size:13px;font-weight:500;letter-spacing:.08em;color:#a69a85}
 </style>
 </head>
 <body>
-<div id="menu"><span class="rb"></span><b>Tableau de bord</b><span class="mi">Fichier</span><span class="mi">Édition</span><span class="mi">Présentation</span><span class="mi">Spécial</span><span id="menuDate"></span></div>
 <div id="stage" class="idle">
-  <div class="win" style="left:44px;top:28px;width:700px;height:304px;animation-delay:.05s"><div class="tb c2"><i class="cl"></i><b class="ttl">Horloge</b><i class="zm"></i></div>
-    <div class="bd led"><div id="led"></div><div id="ledS"></div><div id="dateTxt"></div><div id="hello">Bonjour, Deniz</div></div></div>
+  <div id="frame"><div id="orr"><svg width="588" height="382" viewBox="0 0 600 390" aria-hidden="true">
+  <g fill="none" stroke="#eadfc8" stroke-opacity=".17" stroke-width="1.5"><circle cx="300" cy="195" r="64"/><circle cx="300" cy="195" r="104"/><circle cx="300" cy="195" r="144"/><circle cx="300" cy="195" r="184"/><line x1="0" y1="195" x2="600" y2="195"/><line x1="300" y1="0" x2="300" y2="390"/><line x1="40" y1="20" x2="560" y2="370"/><line x1="40" y1="370" x2="560" y2="20"/></g>
+  <g id="orTicks"></g>
+  <g fill="none" stroke="#eadfc8" stroke-width="2"><g><ellipse cx="300" cy="195" rx="150" ry="50" transform="rotate(-24 300 195)" stroke-opacity=".7"/><ellipse cx="300" cy="195" rx="112" ry="38" transform="rotate(-24 300 195)" stroke-opacity=".35" stroke-dasharray="6 8"/><animateTransform attributeName="transform" type="rotate" from="0 300 195" to="360 300 195" dur="120s" repeatCount="indefinite"/></g></g>
+  <g id="orH"><line x1="300" y1="195" x2="300" y2="78" stroke="#ee7b53" stroke-width="6"/><circle cx="300" cy="75" r="15" fill="#ee7b53"/></g>
+  <g id="orM"><line x1="300" y1="195" x2="300" y2="48" stroke="#f4bf5c" stroke-width="4"/><circle cx="300" cy="45" r="12" fill="#f4bf5c"/></g>
+  <g id="orS"><line x1="300" y1="195" x2="300" y2="22" stroke="#f0536a" stroke-width="2"/><circle cx="300" cy="17" r="8" fill="#f0536a"/></g>
+  <circle cx="300" cy="195" r="30" fill="#eadfc8"/><circle cx="300" cy="195" r="12" fill="#15100e"/>
+  <g font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="15" fill="#eadfc8" fill-opacity=".8"><circle cx="24" cy="334" r="6" fill="#ee7b53"/><text x="38" y="339">heures</text><circle cx="24" cy="357" r="6" fill="#f4bf5c"/><text x="38" y="362">minutes</text><circle cx="24" cy="380" r="6" fill="#f0536a"/><text x="38" y="385">secondes</text></g>
+</svg></div></div>
+  <div class="tile plain" id="tl1"><small>date</small><b id="stDate"></b></div>
+  <div class="tile" id="tl2"><small>semaine</small><b id="stWeek"></b></div>
+  <div class="tile" id="tl3"><small>jour de l’année</small><b id="stDay"></b></div>
+  <div class="tile" id="tl4"><small>soleil</small><b id="stSun">—</b></div>
+  <div id="bigT">--:--</div><div id="bigL">bonjour deniz · heure locale</div>
+  <div id="wxT3"></div><div id="wxSys"></div>
+  <div id="donut"><svg width="504" height="360" viewBox="0 0 504 360" aria-hidden="true">
+  <g fill="none" stroke-width="34"><circle cx="252" cy="180" r="150" stroke="rgba(234,223,200,.14)"/><circle id="dJour" cx="252" cy="180" r="150" stroke="#ee7b53" stroke-dasharray="0 942" transform="rotate(-90 252 180)"/>
+  <circle cx="252" cy="180" r="108" stroke="rgba(234,223,200,.14)"/><circle id="dSem" cx="252" cy="180" r="108" stroke="#a69a85" stroke-dasharray="0 679" transform="rotate(-90 252 180)"/></g>
+  <g id="dGym"></g>
+  <circle cx="252" cy="180" r="36" fill="#eadfc8"/><text id="dTxt" x="252" y="189" text-anchor="middle" font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#15100e">0%</text>
+  <g font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#eadfc8"><rect x="428" y="116" width="14" height="14" fill="#ee7b53"/><text x="448" y="128">jour</text><rect x="428" y="140" width="14" height="14" fill="#a69a85"/><text x="448" y="152">sem.</text><rect x="428" y="164" width="14" height="14" fill="#f0536a"/><text x="448" y="176">salle</text></g>
+</svg></div>
 
-  <div class="win" style="left:44px;top:356px;width:700px;height:180px;animation-delay:.12s"><div class="tb c1"><i class="cl"></i><b class="ttl" id="wkLbl">Semaine</b><i class="zm"></i></div>
-    <div class="bd"><div id="week"></div></div></div>
+  <div id="panel"></div><div id="code">ø--_--_--</div>
+  <div id="wkLbl">semaine</div><div id="week"></div>
+  <div id="inset"></div>
 
-  <div class="win" style="left:44px;top:560px;width:700px;height:180px;animation-delay:.19s"><div class="tb c3"><i class="cl"></i><b class="ttl">Imprimante · Bambu A1</b><i class="zm"></i></div>
-    <div class="bd"><div id="bbNW"><span id="bbN">Connexion…</span></div><div id="bbP" class="lbl">…</div><div id="bbTr"><div id="bbF"></div></div><div id="bbE"><span id="bbE1"></span><span id="bbT"></span></div></div></div>
+  <div class="pill" id="p1"><div class="pl">salle</div><div id="gCount">ø0<small>sur 3</small></div><div class="mors">–·––·</div><div id="gymM"></div></div>
+  <div class="pill" id="p2"><div class="pl">agenda</div><div id="calB"></div></div>
+  <div class="pill" id="p3"><div class="pl" id="remL">rappels</div><div id="remB"></div></div>
+  <div class="pill" id="p4"><div class="pl">heures</div><div id="hrsList"></div></div>
 
-  <div class="win" style="left:44px;top:764px;width:700px;height:228px;animation-delay:.26s"><div class="tb c4"><i class="cl"></i><b class="ttl" id="gLbl">Salle</b><i class="zm"></i></div>
-    <div class="bd"><div id="gymB"></div><div id="gymM"></div></div></div>
-
-  <div class="win" style="left:780px;top:28px;width:1096px;height:324px;animation-delay:.08s"><div class="tb c5"><i class="cl"></i><b class="ttl" id="wxLbl">Météo</b><i class="zm"></i></div>
-    <div class="bd"><div id="wxT"></div><div id="wxIco"></div><div id="wxC"></div><div id="wxHL"></div><div id="wxSun"></div><div id="wxDiv"></div><div id="hrs"></div></div></div>
-
-  <div class="win" style="left:780px;top:376px;width:548px;height:376px;animation-delay:.15s"><div class="tb c6"><i class="cl"></i><b class="ttl">Agenda</b><i class="zm"></i></div>
-    <div class="bd"><div id="calB"></div></div></div>
-
-  <div class="win" style="left:1352px;top:376px;width:524px;height:376px;animation-delay:.22s"><div class="tb c1"><i class="cl"></i><b class="ttl" id="remL">Rappels</b><i class="zm"></i></div>
-    <div class="bd"><div id="remB"></div></div></div>
-
-  <div class="win" style="left:780px;top:776px;width:700px;height:216px;animation-delay:.29s"><div class="tb c4"><i class="cl"></i><b class="ttl">Lecteur</b><i class="zm"></i></div>
-    <div class="bd"><div id="npL"><i></i><span id="npDev">Spotify · en attente</span></div>
-      <div id="cov"><div id="cv"></div></div>
-      <div id="tW"><span id="tT"></span></div><div id="aW"><span id="aT"></span></div>
-      <div id="pT"><div id="pF"></div></div><div id="pC" class="mono">0:00</div><div id="pD" class="mono">0:00</div>
-      <div id="ly1"></div><div id="ly2"></div><div id="lyS" class="mono"></div><div id="wave"></div></div></div>
-
-  <div class="ico" style="left:1530px;top:812px"><svg width="96" height="84" viewBox="0 0 96 84"><rect x="6" y="6" width="84" height="64" rx="4" fill="#e5dfc8" stroke="#111" stroke-width="4"/><rect x="14" y="14" width="68" height="14" fill="#fff" stroke="#111" stroke-width="3"/><circle cx="76" cy="52" r="5" fill="#9be53d" stroke="#111" stroke-width="3"/><rect x="16" y="46" width="30" height="8" fill="#999" stroke="#111" stroke-width="2"/></svg>Macintosh HD</div>
-  <div class="ico" style="left:1710px;top:812px"><svg width="84" height="84" viewBox="0 0 84 84"><rect x="12" y="20" width="60" height="8" fill="#e5dfc8" stroke="#111" stroke-width="4"/><path d="M18 28h48l-4 48H22z" fill="#d6d6d6" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M32 36v32M42 36v32M52 36v32" stroke="#111" stroke-width="3"/><rect x="32" y="12" width="20" height="8" fill="#d6d6d6" stroke="#111" stroke-width="3"/></svg>Corbeille</div>
+  <div id="b1"><div id="npL"><span id="npDev">spotify · en attente</span></div>
+    <div id="cov"><div id="cv"></div></div>
+    <div id="tW"><span id="tT"></span></div><div id="aW"><span id="aT"></span></div>
+    <div id="pT"><div id="pF"></div></div><div id="pC">0:00</div><div id="pD">0:00</div>
+    <div id="ly1"></div><div id="ly2"></div><div id="lyS"></div><div id="wave"></div></div>
+  <div id="b2"><div class="bt">imprimante</div><div id="bbP" class="lbl">…</div>
+    <div id="bbNW"><span id="bbN">connexion…</span></div>
+    <div id="bbE"><span id="bbE1"></span><span id="bbT"></span></div><div id="bbTr"><div id="bbF"></div></div></div>
+  <div id="b3"><div class="bt">météo</div><div id="wxIco"></div><div id="wxCond"></div></div>
 </div>
 <div id="hintFs">OK · Entrée : plein écran</div>
-<div id="alarme"><div><b>Pièce<br>refroidie</b><span>Tu peux la retirer du plateau</span></div></div>
+<div id="alarme"><div><b>pièce<br>refroidie</b><span>tu peux la retirer du plateau</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/ical.js@1.5.0/build/ical.min.js"></script>
 <script>
 (function(){
   if (!String.prototype.padStart) String.prototype.padStart = function(n, ch){ var s = String(this); ch = ch === undefined ? " " : String(ch); if (s.length >= n || !ch) return s; var p = ""; while (p.length < n - s.length) p += ch; return p.slice(0, n - s.length) + s; };
   if (!window.fetch) window.fetch = function(url, o){ return new Promise(function(ok, ko){ var x = new XMLHttpRequest(); x.open((o && o.method) || "GET", url, true); x.onload = function(){ var t = x.responseText; ok({ ok: x.status >= 200 && x.status < 300, status: x.status, text: function(){ return Promise.resolve(t); }, json: function(){ try { return Promise.resolve(JSON.parse(t)); } catch(e){ return Promise.reject(e); } } }); }; x.onerror = function(){ ko(new TypeError("Network request failed")); }; x.send(); }); };
 })();
-
 /**
  * Copyright (c) 2014-present, Facebook, Inc.
  *
@@ -1019,13 +1018,12 @@ var fmtReste = function fmtReste(ms) {
   return h ? h + "H" + pad(m) : m + ":" + pad(s % 60);
 };
 
-/* Scène fixe de 1920×1040 mise à l'échelle sous la barre de menus : le « bureau » (le fond) couvre tout l'écran, donc aucune barre noire */
+/* Scène fixe de 1920×1080 mise à l'échelle et centrée ; le fond sombre couvre tout l'écran, donc aucune barre visible */
 var lastWx = null;
 function ajuster() {
-  var H = innerHeight - 34,
-    s = Math.min(innerWidth / 1920, H / 1040),
+  var s = Math.min(innerWidth / 1920, innerHeight / 1080),
     st = $("stage");
-  st.style.webkitTransform = st.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (34 + (H - 1040 * s) / 2) + "px) scale(" + s + ")";
+  st.style.webkitTransform = st.style.transform = "translate(" + (innerWidth - 1920 * s) / 2 + "px," + (innerHeight - 1080 * s) / 2 + "px) scale(" + s + ")";
   if (lastWx) renderWx(lastWx);
   construireOnde();
 }
@@ -1063,104 +1061,76 @@ function numSemaine(d) {
   var a = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
   return Math.ceil(((t - a) / 864e5 + 1) / 7);
 }
-var JOURS_L = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
-  MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-/* Affichage LED à 7 segments (dessiné en SVG : aucune police nécessaire) */
-var LED_ON = "#ffb000",
-  LED_OFF = "rgba(255,176,0,.11)";
-var SEGS = {
-  "0": "abcdef",
-  "1": "bc",
-  "2": "abdeg",
-  "3": "abcdg",
-  "4": "bcfg",
-  "5": "acdfg",
-  "6": "acdefg",
-  "7": "abc",
-  "8": "abcdefg",
-  "9": "abcdfg",
-  "-": "g"
-};
-function led(txt, h, on, off) {
-  var w = h * .56,
-    t = h * .15,
-    g = h * .15,
-    cw = t * 1.9;
-  var x = 0,
-    out = "";
-  txt = String(txt);
-  var _loop = function _loop() {
-      var c = txt.charAt(i);
-      if (c === ":") {
-        var cx = (x + cw / 2 - t / 2).toFixed(1);
-        out += '<g class="pts"><rect x="' + cx + '" y="' + (h * .3).toFixed(1) + '" width="' + t.toFixed(1) + '" height="' + t.toFixed(1) + '" rx="' + (t * .3).toFixed(1) + '" fill="' + on + '"/><rect x="' + cx + '" y="' + (h * .62).toFixed(1) + '" width="' + t.toFixed(1) + '" height="' + t.toFixed(1) + '" rx="' + (t * .3).toFixed(1) + '" fill="' + on + '"/></g>';
-        x += cw + g;
-        return 0; // continue
-      }
-      if (c === "°") {
-        out += '<circle cx="' + (x + t * 1.1).toFixed(1) + '" cy="' + (t * 1.3).toFixed(1) + '" r="' + (t * .85).toFixed(1) + '" fill="none" stroke="' + on + '" stroke-width="' + (t * .55).toFixed(1) + '"/>';
-        x += t * 2.7 + g;
-        return 0; // continue
-      }
-      if (c === " ") {
-        x += w * .45;
-        return 0; // continue
-      }
-      var set = SEGS[c] || "";
-      var geo = {
-        a: [t, 0, w - 2 * t, t],
-        b: [w - t, t, t, (h - 3 * t) / 2],
-        c: [w - t, (h + t) / 2, t, (h - 3 * t) / 2],
-        d: [t, h - t, w - 2 * t, t],
-        e: [0, (h + t) / 2, t, (h - 3 * t) / 2],
-        f: [0, t, t, (h - 3 * t) / 2],
-        g: [t, (h - t) / 2, w - 2 * t, t]
-      };
-      "abcdefg".split("").forEach(function (k) {
-        var r = geo[k];
-        out += '<rect x="' + (x + r[0] + 1).toFixed(1) + '" y="' + (r[1] + 1).toFixed(1) + '" width="' + (r[2] - 2).toFixed(1) + '" height="' + (r[3] - 2).toFixed(1) + '" rx="' + (t * .4).toFixed(1) + '" fill="' + (set.indexOf(k) >= 0 ? on : off) + '"/>';
-      });
-      x += w + g;
-    },
-    _ret;
-  for (var i = 0; i < txt.length; i++) {
-    _ret = _loop();
-    if (_ret === 0) continue;
-  }
-  var total = Math.max(1, x - g);
-  return '<svg width="' + total.toFixed(0) + '" height="' + h + '" viewBox="0 0 ' + total.toFixed(1) + ' ' + h + '" aria-hidden="true">' + out + '</svg>';
-}
 var semaineJour = "",
-  salleJours = [];
+  salleJours = [],
+  gymFait = 0,
+  gymObj = 3;
+var NS = "http://www.w3.org/2000/svg",
+  R_JOUR = 150,
+  R_SEM = 108,
+  R_GYM = 66,
+  CX = 252,
+  CY = 180;
+(function () {
+  // graduations du planétaire (60 minutes, 12 heures plus longues)
+  var s = "";
+  for (var k = 0; k < 60; k++) {
+    var a = k * Math.PI / 30,
+      r1 = k % 5 === 0 ? 172 : 180,
+      r2 = 188;
+    s += '<line x1="' + (300 + Math.sin(a) * r1).toFixed(1) + '" y1="' + (195 - Math.cos(a) * r1).toFixed(1) + '" x2="' + (300 + Math.sin(a) * r2).toFixed(1) + '" y2="' + (195 - Math.cos(a) * r2).toFixed(1) + '"/>';
+  }
+  $("orTicks").innerHTML = s;
+})();
+function arc(el, r, f) {
+  var C = 2 * Math.PI * r;
+  el.setAttribute("stroke-dasharray", (C * Math.max(0, Math.min(1, f))).toFixed(1) + " " + C.toFixed(1));
+}
+function majGymAnneau() {
+  var n = Math.max(1, gymObj),
+    C = 2 * Math.PI * R_GYM,
+    gap = 10,
+    seg = C / n - gap;
+  var s = "";
+  for (var k = 0; k < n; k++) s += '<circle cx="' + CX + '" cy="' + CY + '" r="' + R_GYM + '" fill="none" stroke="' + (k < gymFait ? "#f0536a" : "rgba(234,223,200,.16)") + '" stroke-width="34" stroke-dasharray="' + seg.toFixed(1) + ' ' + (C - seg).toFixed(1) + '" transform="rotate(' + (-90 + k * 360 / n + 2) + ' ' + CX + ' ' + CY + ')"/>';
+  $("dGym").innerHTML = s;
+}
 function majSemaine(d) {
   var j = d.toDateString();
   if (j === semaineJour) return;
   semaineJour = j;
   var lundi = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7),
     auj0 = new Date(d.getFullYear(), d.getMonth(), d.getDate());
-  var N = ["LUN", "MAR", "MER", "JEU", "VEN", "SAM", "DIM"];
-  $("wkLbl").textContent = "Semaine " + numSemaine(d) + " — " + MOIS_L[d.getMonth()];
+  var N = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
+  $("wkLbl").textContent = "semaine " + numSemaine(d);
   $("week").innerHTML = Array.from({
     length: 7
   }, function (_, i) {
     var x = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + i);
-    return '<div class="wk' + (x.toDateString() === j ? " now" : "") + (x < auj0 ? " past" : "") + '"><small>' + N[i] + '</small><b>' + x.getDate() + '</b>' + (salleJours[i] ? '<i class="dot"></i>' : "") + '</div>';
+    return '<div class="wb' + (x.toDateString() === j ? " now" : "") + (x < auj0 ? " past" : "") + '">' + N[i] + ' ' + pad(x.getDate()) + (salleJours[i] ? '<i></i>' : '') + '</div>';
   }).join("");
 }
-var ledHM = "";
 function tick() {
   var d = new Date(),
+    h = d.getHours(),
+    m = d.getMinutes(),
     s = d.getSeconds(),
-    hm = pad(d.getHours()) + ":" + pad(d.getMinutes());
-  if (hm !== ledHM) {
-    ledHM = hm;
-    $("led").innerHTML = led(hm, 150, LED_ON, LED_OFF);
-  }
-  $("ledS").innerHTML = led(pad(s), 54, LED_ON, LED_OFF);
-  $("dateTxt").textContent = JOURS_L[d.getDay()] + " " + d.getDate() + " " + MOIS_LONG[d.getMonth()];
-  $("menuDate").textContent = JOURS[d.getDay()] + " " + d.getDate() + " " + MOIS[d.getMonth()] + "   " + hm;
+    hm = pad(h) + ":" + pad(m);
+  $("bigT").textContent = hm;
+  $("code").textContent = "ø" + pad(h) + "_" + pad(m) + "_" + pad(s);
+  $("stDate").textContent = JOURS[d.getDay()].toLowerCase() + " " + d.getDate() + " " + MOIS[d.getMonth()].toLowerCase();
+  $("stWeek").textContent = numSemaine(d);
+  $("stDay").textContent = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  $("orH").setAttribute("transform", "rotate(" + ((h % 12 + m / 60) * 30).toFixed(2) + " 300 195)");
+  $("orM").setAttribute("transform", "rotate(" + ((m + s / 60) * 6).toFixed(2) + " 300 195)");
+  $("orS").setAttribute("transform", "rotate(" + s * 6 + " 300 195)");
+  var f = (h * 3600 + m * 60 + s) / 86400;
+  arc($("dJour"), R_JOUR, f);
+  arc($("dSem"), R_SEM, ((d.getDay() + 6) % 7 + f) / 7);
+  $("dTxt").textContent = Math.round(f * 100) + "%";
   majSemaine(d);
 }
+majGymAnneau();
 tick();
 setInterval(tick, 1000);
 
@@ -1222,10 +1192,14 @@ var icone = function icone(c) {
 function renderWx(r) {
   lastWx = r;
   var c = r.current.weather_code,
-    t = Math.round(r.current.temperature_2m);
-  $("wxLbl").textContent = "Météo · " + CFG.ville;
-  $("wxT").innerHTML = led(t + "°", 118, LED_ON, LED_OFF);
-  $("wxC").textContent = WXL[c] || "—";
+    t = Math.round(r.current.temperature_2m),
+    dj = r.daily;
+  var mx = dj ? Math.round(dj.temperature_2m_max[0]) : t,
+    mn = dj ? Math.round(dj.temperature_2m_min[0]) : t,
+    nom = (WXL[c] || "—").toLowerCase();
+  $("wxT3").innerHTML = '<span>' + t + 'º</span><span>' + mx + 'º</span><span>' + mn + 'º</span>';
+  $("wxSys").textContent = CFG.ville.toLowerCase() + " · " + nom;
+  $("wxCond").textContent = nom;
   $("wxIco").innerHTML = icone(c);
   var h = r.hourly,
     now = new Date();
@@ -1233,49 +1207,10 @@ function renderWx(r) {
   var i = h.time.indexOf(cle);
   if (i < 0) i = 0;
   i += 1;
-  var W = Math.max(360, ($("hrs").clientWidth || 640) - 8),
-    H = 180;
-  var n = Math.min(h.time.length - i, Math.max(6, Math.floor(W / 56)));
-  if (n >= 3) {
-    var vals = h.temperature_2m.slice(i, i + n),
-      mn = Math.min.apply(null, vals),
-      mx = Math.max.apply(null, vals),
-      ec = Math.max(1, mx - mn);
-    var px = function px(k) {
-        return 16 + k * ((W - 32) / (n - 1));
-      },
-      py = function py(v) {
-        return 44 + (H - 84) * (1 - (v - mn) / ec);
-      };
-    var svg = '<svg class="ch" width="' + W + '" height="' + (H + 28) + '" viewBox="0 0 ' + W + ' ' + (H + 28) + '">';
-    for (var g = 0; g < 5; g++) {
-      var y = (44 + g * ((H - 84) / 4)).toFixed(1);
-      svg += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="#cfc8b0" stroke-width="1.5" stroke-dasharray="4 5"/>';
-    }
-    var d = "";
-    vals.forEach(function (v, k) {
-      d += (k ? " L" : "M") + px(k).toFixed(1) + " " + py(v).toFixed(1);
-    });
-    svg += '<path d="' + d + '" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="miter"/>';
-    vals.forEach(function (v, k) {
-      var x = px(k),
-        y = py(v),
-        s = k === 0 ? 15 : 11;
-      svg += '<rect x="' + (x - s / 2).toFixed(1) + '" y="' + (y - s / 2).toFixed(1) + '" width="' + s + '" height="' + s + '" fill="' + (k === 0 ? "#ff9f1c" : "#ff5c8a") + '" stroke="#111" stroke-width="2.4"/>';
-      if (k % 2 === 0) svg += '<text x="' + x.toFixed(1) + '" y="' + (y - 14).toFixed(1) + '" text-anchor="middle" font-family="Space Mono,Monaco,monospace" font-size="18" font-weight="700" fill="#111">' + Math.round(v) + '°</text><text x="' + x.toFixed(1) + '" y="' + (H + 20) + '" text-anchor="middle" font-family="Silkscreen,Monaco,monospace" font-size="14" fill="#555">' + h.time[i + k].slice(11, 13) + 'H</text>';
-    });
-    svg += '</svg>';
-    var ic = "";
-    vals.forEach(function (v, k) {
-      if (k % 3 === 0) ic += '<span class="hi" style="left:' + (px(k) - 17).toFixed(1) + 'px">' + icone(h.weather_code[i + k]) + '</span>';
-    });
-    $("hrs").innerHTML = ic + svg;
-  }
-  var dj = r.daily;
-  if (dj) {
-    $("wxHL").textContent = "Max " + Math.round(dj.temperature_2m_max[0]) + "°  Min " + Math.round(dj.temperature_2m_min[0]) + "°";
-    $("wxSun").textContent = "Lever " + dj.sunrise[0].slice(11, 16) + "  ·  Coucher " + dj.sunset[0].slice(11, 16);
-  }
+  var l = "";
+  for (var k = 0; k < 6 && i + k < h.time.length; k++) l += '<div class="hh"><b>' + h.time[i + k].slice(11, 13) + 'h</b><span>' + Math.round(h.temperature_2m[i + k]) + 'º</span></div>';
+  $("hrsList").innerHTML = l;
+  if (dj) $("stSun").textContent = "lever " + dj.sunrise[0].slice(11, 16) + " · coucher " + dj.sunset[0].slice(11, 16);
 }
 function loadWx() {
   return _loadWx.apply(this, arguments);
@@ -1317,25 +1252,23 @@ function renderGym(g) {
   salleJours = g.jours || [];
   semaineJour = "";
   majSemaine(new Date());
-  $("gLbl").textContent = "Salle · " + g.count + "/" + g.objectif;
-  $("gymB").innerHTML = Array.from({
-    length: g.objectif
-  }, function (_, i) {
-    return '<i class="' + (i < g.count ? "on" : "") + '"></i>';
-  }).join("");
+  gymFait = g.count;
+  gymObj = g.objectif;
+  majGymAnneau();
+  $("gCount").innerHTML = 'ø' + g.count + '<small>sur ' + g.objectif + '</small>';
   var reste = g.objectif - g.count,
     dispo = 6 - g.today + (g.jours[g.today] ? 0 : 1);
-  var msg = reste <= 0 ? "Objectif atteint" : dispo < reste ? "Objectif difficile cette semaine" : dispo === reste ? "Chaque jour compte : il faut y aller" : "Plus que " + reste + " séance" + (reste > 1 ? "s" : "") + " cette semaine";
-  var der = "Aucune séance enregistrée";
+  var msg = reste <= 0 ? "objectif atteint" : dispo < reste ? "objectif difficile cette semaine" : dispo === reste ? "chaque jour compte" : "plus que " + reste + " séance" + (reste > 1 ? "s" : "") + " cette semaine";
+  var der = "aucune séance enregistrée";
   if (g.derniere) {
     var p = String(g.derniere).split("-"),
       dd = new Date(+p[0], +p[1] - 1, +p[2]),
       auj = new Date();
     auj.setHours(0, 0, 0, 0);
     var j = Math.round((auj - dd) / 864e5);
-    der = "Dernière séance " + (j <= 0 ? "aujourd’hui" : j === 1 ? "hier" : "il y a " + j + " jours");
+    der = "dernière séance " + (j <= 0 ? "aujourd’hui" : j === 1 ? "hier" : "il y a " + j + " jours");
   }
-  $("gymM").innerHTML = '<div class="a1">' + msg + '</div><div class="mono">' + der + '</div>' + (g.streak > 0 ? '<div class="mono">' + g.streak + ' semaine' + (g.streak > 1 ? "s" : "") + ' d’affilée</div>' : "");
+  $("gymM").innerHTML = '<div class="a1">' + msg + '</div><div class="b1">' + der + '</div>' + (g.streak > 0 ? '<div class="b1">' + g.streak + ' semaine' + (g.streak > 1 ? "s" : "") + ' d’affilée</div>' : "");
 }
 function loadGym() {
   return _loadGym.apply(this, arguments);
@@ -1522,11 +1455,11 @@ function renderCal() {
     return a - b;
   });
   var html = "",
-    budget = 308;
+    budget = 318;
   var _iterator = _createForOfIteratorHelper(cles),
     _step;
   try {
-    var _loop2 = function _loop2() {
+    var _loop = function _loop() {
       var k = _step.value;
       if (budget < 88) return 1; // break
       var diff = Math.round((k - sod.getTime()) / 864e5);
@@ -1553,7 +1486,7 @@ function renderCal() {
       }
     };
     for (_iterator.s(); !(_step = _iterator.n()).done;) {
-      if (_loop2()) break;
+      if (_loop()) break;
     }
   } catch (err) {
     _iterator.e(err);
@@ -1754,15 +1687,14 @@ function majParoles() {
 
 /* Onde de veille : des barres qui respirent (animation CSS uniquement), leur nombre suit la largeur */
 function construireOnde() {
-  var w = $("wave").clientWidth || 640,
-    n = Math.max(10, Math.floor(w / 15));
+  var w = $("wave").clientWidth || 504,
+    n = Math.max(10, Math.floor(w / 14));
   if ($("wave").dataset.n === String(n)) return;
   $("wave").dataset.n = String(n);
-  var cols = ["#ff5c8a", "#ff9f1c", "#ffe14d", "#9be53d", "#1fb5cc", "#9a7bff"];
   $("wave").innerHTML = Array.from({
     length: n
   }, function (_, k) {
-    return '<i class="e' + k % 4 + '" style="background:' + cols[k % 6] + ';animation-duration:' + (1.6 + k * .37 % 1.8).toFixed(2) + 's;animation-delay:-' + (k * .29 % 3).toFixed(2) + 's"></i>';
+    return '<i class="e' + k % 4 + '" style="animation-duration:' + (1.6 + k * .37 % 1.8).toFixed(2) + 's;animation-delay:-' + (k * .29 % 3).toFixed(2) + 's"></i>';
   }).join("");
 }
 construireOnde();
