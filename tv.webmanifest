@@ -1,6 +1,6 @@
 {
-  "name": "Dashboard Deniz · Télé",
-  "short_name": "Dashboard",
+  "name": "test dashboard",
+  "short_name": "test dashboard",
   "start_url": "./tv.html",
   "scope": "./",
   "display": "fullscreen",
