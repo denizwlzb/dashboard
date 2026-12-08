@@ -3,118 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15100e">
+<meta name="theme-color" content="#e4d9c1">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>test dashboard · rétro</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-html,body{height:100%;margin:0;overflow:hidden;background:#15100e}
+html,body{height:100%;margin:0;overflow:hidden;background:#e4d9c1}
 *{box-sizing:border-box}
-body{font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;color:#eadfc8;cursor:default}
+body{font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;color:#17100e;cursor:default}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;-webkit-transform-origin:0 0;transform-origin:0 0}
 #stage div,#stage svg{position:absolute}
 #stage span,#stage b,#stage small,#stage i{position:static}
 
-/* haut : cadre crème avec le planétaire-horloge */
-#frame{left:36px;top:36px;width:640px;height:434px;background:#eadfc8;border-radius:64px}
-#orr{left:26px;top:26px;width:588px;height:382px;background:#15100e;border-radius:44px;overflow:hidden}
-#orr svg{left:0;top:0}
-#orTicks line{stroke:#eadfc8;stroke-opacity:.55;stroke-width:2}
+/* en haut à gauche : l'heure, à la place de l'ancienne horloge */
+#hero{left:36px;top:36px;width:640px;height:434px;background:#17100e;border-radius:64px;color:#eadfc8}
+#hLbl{left:44px;top:34px;font-size:22px;font-weight:500;opacity:.6;white-space:nowrap}
+#bigT{left:34px;top:70px;width:580px;font-size:190px;font-weight:700;line-height:200px;letter-spacing:-.04em;white-space:nowrap}
+#code{left:44px;top:282px;font-size:34px;font-weight:500;color:#f4bf5c;letter-spacing:.04em;white-space:nowrap}
+#bigD{left:44px;top:336px;width:560px;font-size:40px;font-weight:700;line-height:50px;white-space:nowrap}
+#dayBar{left:44px;top:396px;width:552px;height:14px;background:rgba(234,223,200,.2);border-radius:7px;overflow:hidden}
+#dayF{left:0;top:0;height:14px;width:0;background:#ee7b53;border-radius:7px}
 
-/* petites cases d'information */
-.tile{top:36px;height:76px;padding:12px 20px 0;background:#a69a85;color:#15100e;border-radius:0 0 28px 28px;white-space:nowrap;overflow:hidden}
+/* cases d'information */
+.tile{top:36px;height:76px;padding:12px 22px 0;background:#a69a85;color:#17100e;border-radius:0 0 28px 28px;white-space:nowrap;overflow:hidden}
 .tile small{display:block;font-size:19px;font-weight:500;opacity:.7;line-height:22px}
-.tile b{display:block;font-size:32px;font-weight:700;line-height:38px}
-.tile.plain{background:none;color:#eadfc8;padding-left:0}
-#tl1{left:700px;width:240px}
-#tl2{left:958px;width:190px}
-#tl3{left:1164px;width:190px}
-#tl4{left:1370px;width:514px}
+.tile b{display:block;font-size:30px;font-weight:700;line-height:38px}
+#tl2{left:700px;width:220px}
+#tl3{left:936px;width:220px}
+#tl4{left:1172px;width:712px}
 
-/* grand affichage de l'heure */
-#bigT{left:688px;top:100px;font-size:232px;font-weight:700;line-height:232px;letter-spacing:-.05em;color:#eadfc8;white-space:nowrap}
-#bigL{left:700px;top:326px;font-size:26px;font-weight:500;color:#a69a85;white-space:nowrap}
-#wxT3{left:700px;top:364px;font-size:70px;font-weight:700;color:#a69a85;line-height:76px;white-space:nowrap}
-#wxT3 span{margin-right:30px}
-#wxSys{left:700px;top:440px;font-size:34px;font-weight:700;color:#a69a85;line-height:38px;white-space:nowrap}
+/* météo du moment */
+#wxSys{left:700px;top:134px;width:660px;font-size:24px;font-weight:500;opacity:.65;white-space:nowrap}
+#wxNow{left:690px;top:156px;width:420px;font-size:210px;font-weight:700;line-height:214px;letter-spacing:-.04em;white-space:nowrap}
+#wxHL{left:700px;top:392px;width:660px;font-size:44px;font-weight:700;line-height:50px;opacity:.75;white-space:nowrap}
+#wxIco{left:1150px;top:196px;width:190px;height:190px}
+#wxIco svg{display:block;width:190px;height:190px}
 
 /* anneaux */
 #donut{left:1380px;top:116px;width:504px;height:360px}
 
-/* bas : grand panneau crème */
-#panel{left:36px;top:490px;width:1848px;height:554px;background:#eadfc8;border-radius:64px}
-#code{left:880px;top:506px;font-size:26px;font-weight:500;color:#15100e;letter-spacing:.06em}
-#wkLbl{left:56px;top:516px;font-size:24px;font-weight:500;color:#15100e}
-#week{left:36px;top:556px;width:176px}
-.wb{position:relative;height:60px;margin-bottom:8px;background:#ddd0b3;color:#15100e;font-size:28px;font-weight:700;line-height:60px;padding-left:20px;white-space:nowrap}
+/* bas : grand panneau sombre */
+#panel{left:36px;top:490px;width:1848px;height:554px;background:#17100e;border-radius:64px}
+#wkLbl{left:60px;top:512px;font-size:24px;font-weight:500;color:#eadfc8;opacity:.75;white-space:nowrap}
+#week{left:56px;top:556px;width:184px}
+.wb{position:relative;height:60px;margin-bottom:8px;background:#eadfc8;color:#17100e;font-size:27px;font-weight:700;line-height:60px;padding-left:18px;white-space:nowrap;overflow:hidden}
 .wb.past{background:#a69a85}
 .wb.now{background:#f0536a}
-.wb i{position:absolute;right:16px;top:21px;width:18px;height:18px;border-radius:9px;background:#15100e}
-#inset{left:226px;top:548px;width:1640px;height:478px;background:#15100e;border-radius:72px}
+.wb i{position:absolute;right:14px;top:21px;width:18px;height:18px;border-radius:9px;background:#17100e}
 
-/* pilules */
-.pill{top:566px;height:442px;border-radius:90px;overflow:hidden;color:#15100e}
-.pl{left:0;right:0;top:46px;text-align:center;font-size:23px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
-#p1{left:246px;width:180px;background:#ee7b53}
-#p2{left:442px;width:360px;background:#f4bf5c}
-#p3{left:818px;width:300px;background:#eadfc8}
-#p4{left:1134px;width:150px;background:#a69a85}
-#gCount{left:0;right:0;top:92px;text-align:center;font-size:104px;font-weight:700;line-height:104px;white-space:nowrap}
-#gCount small{display:block;font-size:22px;font-weight:500;line-height:28px}
-.mors{left:0;right:0;top:238px;text-align:center;font-size:26px;letter-spacing:.2em;font-weight:700}
-#gymM{left:16px;right:16px;top:272px;text-align:center}
-#gymM .a1{font-size:22px;font-weight:700;line-height:26px}
-#gymM .b1{font-size:17px;line-height:22px;margin-top:8px;opacity:.75}
-#calB,#remB{left:26px;right:26px;top:100px;bottom:62px;overflow:hidden}
-.dh{height:28px;margin-top:6px;font-size:17px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:30px;opacity:.7;white-space:nowrap}
-.ev{height:54px;border-top:2px solid rgba(21,16,14,.3);overflow:hidden;white-space:nowrap}
+/* pilules (colonnes souples : le contenu se range sans se chevaucher) */
+.pill{top:548px;height:458px;border-radius:60px;overflow:hidden;color:#17100e;padding:36px 22px 40px;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+.pill>div{position:static}
+.pl{-webkit-flex:none;flex:none;margin-bottom:14px;text-align:center;font-size:22px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
+#p1{left:260px;width:190px;background:#ee7b53}
+#p2{left:466px;width:360px;background:#f4bf5c}
+#p3{left:842px;width:300px;background:#eadfc8}
+#p4{left:1158px;width:150px;background:#a69a85}
+#gCount{-webkit-flex:none;flex:none;text-align:center;font-size:92px;font-weight:700;line-height:96px;white-space:nowrap}
+#gCount small{display:block;font-size:21px;font-weight:500;line-height:26px}
+.mors{-webkit-flex:none;flex:none;text-align:center;font-size:24px;letter-spacing:.18em;font-weight:700;margin:14px 0 10px}
+#gymM{-webkit-flex:1;flex:1;min-height:0;text-align:center;overflow:hidden}
+#gymM .a1{font-size:21px;font-weight:700;line-height:25px}
+#gymM .b1{font-size:16px;line-height:21px;margin-top:8px;opacity:.75}
+#calB,#remB,#hrsList{-webkit-flex:1;flex:1;min-height:0;overflow:hidden}
+.dh{height:28px;margin-top:6px;font-size:16px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;line-height:30px;opacity:.7;white-space:nowrap}
+.ev{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;height:62px;border-top:2px solid rgba(23,16,14,.28);overflow:hidden}
 .dh+.ev{border-top:0}
-.ev .t{display:inline-block;width:84px;vertical-align:middle;font-size:21px;font-weight:700;line-height:52px}
-.ev .n{display:inline-block;vertical-align:middle;width:calc(100% - 90px);font-size:26px;font-weight:700;line-height:52px;overflow:hidden;text-overflow:ellipsis}
-.ev.now{background:#15100e;color:#f4bf5c;border-top:0;border-radius:14px;padding-left:10px}
-.vide{font-size:24px;font-weight:500;padding-top:18px;opacity:.7}
-.rm{height:54px;border-top:2px solid rgba(21,16,14,.3);overflow:hidden;white-space:nowrap}
+.ev .t{-webkit-flex:none;flex:none;width:78px;font-size:20px;font-weight:700}
+.ev .n{-webkit-flex:1;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:23px;font-weight:700;line-height:26px}
+.ev.now{background:#17100e;color:#f4bf5c;border-top:0;border-radius:14px;padding-left:10px}
+.vide{font-size:23px;font-weight:500;padding-top:14px;opacity:.7}
+.rm{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;height:64px;border-top:2px solid rgba(23,16,14,.28);overflow:hidden}
 .rm:first-child{border-top:0}
-.rm i{display:inline-block;vertical-align:middle;width:20px;height:20px;border:3px solid #15100e;border-radius:6px;margin-right:14px}
-.rm span{display:inline-block;vertical-align:middle;width:calc(100% - 40px);font-size:26px;font-weight:700;line-height:52px;overflow:hidden;text-overflow:ellipsis}
-.more{font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:12px;opacity:.7}
-#hrsList{left:18px;right:18px;top:100px}
-.hh{height:56px;border-top:2px solid rgba(21,16,14,.3);white-space:nowrap;text-align:center}
+.rm i{-webkit-flex:none;flex:none;width:20px;height:20px;border:3px solid #17100e;border-radius:6px;margin-right:14px}
+.rm span{-webkit-flex:1;flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:23px;font-weight:700;line-height:26px}
+.more{font-size:16px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding-top:10px;opacity:.7}
+.hh{height:56px;border-top:2px solid rgba(23,16,14,.28);white-space:nowrap;text-align:center;overflow:hidden}
 .hh:first-child{border-top:0}
-.hh b{display:inline-block;font-size:22px;font-weight:500;line-height:54px;margin-right:12px}
-.hh span{display:inline-block;font-size:28px;font-weight:700;line-height:54px}
+.hh b{display:inline-block;font-size:21px;font-weight:500;line-height:54px;margin-right:8px}
+.hh span{display:inline-block;font-size:26px;font-weight:700;line-height:54px}
 
 /* blocs de droite */
-#b1{left:1300px;top:566px;width:546px;height:200px;background:#a69a85;border-radius:40px;overflow:hidden;color:#15100e}
-#b2{left:1300px;top:782px;width:360px;height:226px;background:#f0536a;border-radius:40px;overflow:hidden;color:#15100e}
-#b3{left:1676px;top:782px;width:170px;height:226px;background:#eadfc8;border-radius:40px;overflow:hidden;color:#15100e;text-align:center}
-.bt{left:24px;top:18px;font-size:21px;font-weight:500;white-space:nowrap}
-#b3 .bt{left:0;right:0}
-#npL{left:164px;top:18px;font-size:19px;font-weight:500;white-space:nowrap;opacity:.8}
-#cov{left:24px;top:26px;width:124px;height:124px;border-radius:26px;background:#8f8470;overflow:hidden}
-#cv{left:0;top:0;width:124px;height:124px;background:center/cover}
-#tW{left:164px;top:46px;width:358px;height:46px;overflow:hidden;white-space:nowrap}
-#tT{display:inline-block;font-size:36px;font-weight:700;line-height:46px}
-#aW{left:164px;top:94px;width:358px;height:34px;overflow:hidden;white-space:nowrap}
-#aT{display:inline-block;font-size:25px;font-weight:500;line-height:34px;opacity:.75}
+#b1{left:1324px;top:548px;width:522px;height:210px;background:#a69a85;border-radius:44px;overflow:hidden}
+#b2{left:1324px;top:774px;width:522px;height:232px;background:#f0536a;border-radius:44px;overflow:hidden}
+.bt{left:28px;top:16px;font-size:20px;font-weight:500;white-space:nowrap;opacity:.8}
+#npL{left:172px;top:16px;width:330px;font-size:18px;font-weight:500;white-space:nowrap;opacity:.8;overflow:hidden}
+#cov{left:28px;top:46px;width:128px;height:128px;border-radius:28px;background:#8f8470;overflow:hidden}
+#cv{left:0;top:0;width:128px;height:128px;background:center/cover}
+#tW{left:172px;top:44px;width:322px;height:44px;overflow:hidden;white-space:nowrap}
+#tT{display:inline-block;font-size:33px;font-weight:700;line-height:44px}
+#aW{left:172px;top:90px;width:322px;height:32px;overflow:hidden;white-space:nowrap}
+#aT{display:inline-block;font-size:23px;font-weight:500;line-height:32px;opacity:.75}
 .defile{-webkit-animation:defile 8s linear infinite alternate;animation:defile 8s linear infinite alternate}
 @-webkit-keyframes defile{0%,12%{-webkit-transform:translateX(0)}88%,100%{-webkit-transform:translateX(-120px)}}
 @keyframes defile{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(-120px)}}
 .paused #tT,.paused #aT{-webkit-animation-play-state:paused;animation-play-state:paused}
-#pT{left:164px;top:138px;width:358px;height:14px;background:rgba(21,16,14,.22);border-radius:7px;overflow:hidden}
-#pF{left:0;top:0;height:14px;width:0;background:#15100e;border-radius:7px}
-#pC,#pD{top:154px;font-size:15px;font-weight:500;opacity:.75}
-#pC{left:164px}
-#pD{left:420px;width:102px;text-align:right}
-#ly1{left:24px;top:162px;width:498px;height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:21px;font-weight:700;line-height:26px}
+#pT{left:172px;top:132px;width:322px;height:14px;background:rgba(23,16,14,.22);border-radius:7px;overflow:hidden}
+#pF{left:0;top:0;height:14px;width:0;background:#17100e;border-radius:7px}
+#pC,#pD{top:150px;font-size:14px;font-weight:500;opacity:.75}
+#pC{left:172px}
+#pD{left:392px;width:102px;text-align:right}
+#ly1{left:28px;top:178px;width:466px;height:26px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:20px;font-weight:700;line-height:26px}
 #ly2{display:none}
-#lyS{left:24px;top:166px;font-size:15px;opacity:.7}
-#wave{display:none;left:24px;top:56px;width:498px;height:116px}
-#wave i{float:left;display:block;width:8px;height:100%;margin-right:6px;background:#15100e;border-radius:4px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(.1);transform:scaleY(.1)}
+#lyS{left:28px;top:180px;font-size:14px;opacity:.7}
+#wave{display:none;left:28px;top:52px;width:466px;height:128px}
+#wave i{float:left;display:block;width:8px;height:100%;margin-right:6px;background:#17100e;border-radius:4px;-webkit-transform-origin:50% 100%;transform-origin:50% 100%;-webkit-transform:scaleY(.1);transform:scaleY(.1)}
 .idle #wave{display:block}
 .idle #cov,.idle #tW,.idle #aW,.idle #pT,.idle #pC,.idle #pD,.idle #ly1,.idle #lyS{display:none}
-.idle #npL{left:24px}
+.idle #npL{left:28px;width:466px}
 #wave .e0{-webkit-animation:e0 1.9s ease-in-out infinite alternate;animation:e0 1.9s ease-in-out infinite alternate}
 #wave .e1{-webkit-animation:e1 1.5s ease-in-out infinite alternate;animation:e1 1.5s ease-in-out infinite alternate}
 #wave .e2{-webkit-animation:e2 2.3s ease-in-out infinite alternate;animation:e2 2.3s ease-in-out infinite alternate}
@@ -127,58 +124,44 @@ body{font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;col
 @keyframes e1{from{transform:scaleY(.12)}to{transform:scaleY(.7)}}
 @keyframes e2{from{transform:scaleY(.1)}to{transform:scaleY(.95)}}
 @keyframes e3{from{transform:scaleY(.15)}to{transform:scaleY(.55)}}
-#bbP{left:24px;top:40px;font-size:92px;font-weight:700;line-height:92px;letter-spacing:-.03em;white-space:nowrap}
-#bbP.lbl{font-size:34px;line-height:92px;letter-spacing:0}
-#bbNW{left:24px;top:136px;width:312px;height:34px;overflow:hidden;white-space:nowrap}
-#bbN{display:inline-block;font-size:26px;font-weight:700;line-height:34px}
-#bbE{left:24px;top:172px;font-size:19px;font-weight:500;white-space:nowrap}
-#bbT{margin-left:12px;background:#15100e;color:#f0536a;padding:1px 8px;border-radius:10px;font-weight:700}
-#bbTr{left:24px;top:202px;width:312px;height:12px;background:rgba(21,16,14,.22);border-radius:6px;overflow:hidden}
-#bbF{left:0;top:0;height:12px;width:0;background:#15100e;border-radius:6px;-webkit-transition:width 1s linear;transition:width 1s linear}
-#wxIco{left:30px;top:44px;width:110px;height:110px}
-#wxIco svg{display:block;width:110px;height:110px}
-#wxCond{left:8px;right:8px;top:168px;font-size:25px;font-weight:700;line-height:28px;text-align:center}
+#bbP{left:28px;top:48px;width:210px;font-size:84px;font-weight:700;line-height:92px;letter-spacing:-.03em;white-space:nowrap}
+#bbP.lbl{font-size:30px;line-height:92px;letter-spacing:0}
+#bbNW{left:250px;top:54px;width:248px;height:38px;overflow:hidden;white-space:nowrap}
+#bbN{display:inline-block;font-size:27px;font-weight:700;line-height:38px}
+#bbE{left:250px;top:100px;width:252px;font-size:19px;font-weight:500;line-height:26px}
+#bbE1{display:block}
+#bbT{display:inline-block;margin-top:6px;background:#17100e;color:#f0536a;padding:1px 10px;border-radius:12px;font-weight:700}
+#bbTr{left:28px;top:196px;width:466px;height:14px;background:rgba(23,16,14,.22);border-radius:7px;overflow:hidden}
+#bbF{left:0;top:0;height:14px;width:0;background:#17100e;border-radius:7px;-webkit-transition:width 1s linear;transition:width 1s linear}
+#npDev,#bbE1,#bbT,#bbP.lbl{text-transform:lowercase}
 
 /* alarme, erreur, plein écran */
-#alarme{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#15100e;display:none;text-align:center}
+#alarme{position:fixed;left:0;top:0;right:0;bottom:0;z-index:50;background:#17100e;display:none;text-align:center}
 #alarme.on{display:block}
 #alarme div{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
 #alarme b{display:block;font-size:200px;font-weight:700;line-height:190px;color:#f0536a;letter-spacing:-.04em}
 #alarme span{display:block;margin-top:34px;font-size:34px;font-weight:500;color:#eadfc8}
-#erreur{position:fixed;left:50%;top:12px;margin-left:-300px;width:600px;z-index:60;background:#f0536a;color:#15100e;padding:10px 16px;border-radius:16px;font-size:16px;font-weight:700}
-#npDev,#bbE1,#bbT,#bbP.lbl{text-transform:lowercase}
-#hintFs{position:fixed;right:18px;bottom:12px;z-index:15;font-size:13px;font-weight:500;letter-spacing:.08em;color:#a69a85}
+#erreur{position:fixed;left:50%;top:12px;margin-left:-300px;width:600px;z-index:60;background:#f0536a;color:#17100e;padding:10px 16px;border-radius:16px;font-size:16px;font-weight:700}
+#hintFs{position:fixed;right:18px;bottom:12px;z-index:15;font-size:13px;font-weight:500;letter-spacing:.08em;color:#6f6451}
 </style>
 </head>
 <body>
 <div id="stage" class="idle">
-  <div id="frame"><div id="orr"><svg width="588" height="382" viewBox="0 0 600 390" aria-hidden="true">
-  <g fill="none" stroke="#eadfc8" stroke-opacity=".17" stroke-width="1.5"><circle cx="300" cy="195" r="64"/><circle cx="300" cy="195" r="104"/><circle cx="300" cy="195" r="144"/><circle cx="300" cy="195" r="184"/><line x1="0" y1="195" x2="600" y2="195"/><line x1="300" y1="0" x2="300" y2="390"/><line x1="40" y1="20" x2="560" y2="370"/><line x1="40" y1="370" x2="560" y2="20"/></g>
-  <g id="orTicks"></g>
-  <g fill="none" stroke="#eadfc8" stroke-width="2"><g><ellipse cx="300" cy="195" rx="150" ry="50" transform="rotate(-24 300 195)" stroke-opacity=".7"/><ellipse cx="300" cy="195" rx="112" ry="38" transform="rotate(-24 300 195)" stroke-opacity=".35" stroke-dasharray="6 8"/><animateTransform attributeName="transform" type="rotate" from="0 300 195" to="360 300 195" dur="120s" repeatCount="indefinite"/></g></g>
-  <g id="orH"><line x1="300" y1="195" x2="300" y2="78" stroke="#ee7b53" stroke-width="6"/><circle cx="300" cy="75" r="15" fill="#ee7b53"/></g>
-  <g id="orM"><line x1="300" y1="195" x2="300" y2="48" stroke="#f4bf5c" stroke-width="4"/><circle cx="300" cy="45" r="12" fill="#f4bf5c"/></g>
-  <g id="orS"><line x1="300" y1="195" x2="300" y2="22" stroke="#f0536a" stroke-width="2"/><circle cx="300" cy="17" r="8" fill="#f0536a"/></g>
-  <circle cx="300" cy="195" r="30" fill="#eadfc8"/><circle cx="300" cy="195" r="12" fill="#15100e"/>
-  <g font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="15" fill="#eadfc8" fill-opacity=".8"><circle cx="24" cy="334" r="6" fill="#ee7b53"/><text x="38" y="339">heures</text><circle cx="24" cy="357" r="6" fill="#f4bf5c"/><text x="38" y="362">minutes</text><circle cx="24" cy="380" r="6" fill="#f0536a"/><text x="38" y="385">secondes</text></g>
-</svg></div></div>
-  <div class="tile plain" id="tl1"><small>date</small><b id="stDate"></b></div>
+  <div id="hero"><div id="hLbl">heure locale · grenoble</div><div id="bigT">--:--</div><div id="code">ø--_--_--</div><div id="bigD"></div><div id="dayBar"><div id="dayF"></div></div></div>
   <div class="tile" id="tl2"><small>semaine</small><b id="stWeek"></b></div>
   <div class="tile" id="tl3"><small>jour de l’année</small><b id="stDay"></b></div>
   <div class="tile" id="tl4"><small>soleil</small><b id="stSun">—</b></div>
-  <div id="bigT">--:--</div><div id="bigL">bonjour deniz · heure locale</div>
-  <div id="wxT3"></div><div id="wxSys"></div>
+  <div id="wxSys"></div><div id="wxNow">--º</div><div id="wxHL"></div><div id="wxIco"></div>
   <div id="donut"><svg width="504" height="360" viewBox="0 0 504 360" aria-hidden="true">
-  <g fill="none" stroke-width="34"><circle cx="252" cy="180" r="150" stroke="rgba(234,223,200,.14)"/><circle id="dJour" cx="252" cy="180" r="150" stroke="#ee7b53" stroke-dasharray="0 942" transform="rotate(-90 252 180)"/>
-  <circle cx="252" cy="180" r="108" stroke="rgba(234,223,200,.14)"/><circle id="dSem" cx="252" cy="180" r="108" stroke="#a69a85" stroke-dasharray="0 679" transform="rotate(-90 252 180)"/></g>
+  <g fill="none" stroke-width="34"><circle cx="252" cy="180" r="150" stroke="rgba(23,16,14,.12)"/><circle id="dJour" cx="252" cy="180" r="150" stroke="#ee7b53" stroke-dasharray="0 942" transform="rotate(-90 252 180)"/>
+  <circle cx="252" cy="180" r="108" stroke="rgba(23,16,14,.12)"/><circle id="dSem" cx="252" cy="180" r="108" stroke="#17100e" stroke-dasharray="0 679" transform="rotate(-90 252 180)"/></g>
   <g id="dGym"></g>
-  <circle cx="252" cy="180" r="36" fill="#eadfc8"/><text id="dTxt" x="252" y="189" text-anchor="middle" font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#15100e">0%</text>
-  <g font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#eadfc8"><rect x="428" y="116" width="14" height="14" fill="#ee7b53"/><text x="448" y="128">jour</text><rect x="428" y="140" width="14" height="14" fill="#a69a85"/><text x="448" y="152">sem.</text><rect x="428" y="164" width="14" height="14" fill="#f0536a"/><text x="448" y="176">salle</text></g>
+  <circle cx="252" cy="180" r="38" fill="#17100e"/><text id="dTxt" x="252" y="189" text-anchor="middle" font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#eadfc8">0%</text>
+  <g font-family="Space Grotesk,Helvetica,Arial,sans-serif" font-size="16" font-weight="500" fill="#17100e"><rect x="430" y="116" width="14" height="14" fill="#ee7b53"/><text x="450" y="128">jour</text><rect x="430" y="140" width="14" height="14" fill="#17100e"/><text x="450" y="152">sem.</text><rect x="430" y="164" width="14" height="14" fill="#f0536a"/><text x="450" y="176">salle</text></g>
 </svg></div>
 
-  <div id="panel"></div><div id="code">ø--_--_--</div>
+  <div id="panel"></div>
   <div id="wkLbl">semaine</div><div id="week"></div>
-  <div id="inset"></div>
 
   <div class="pill" id="p1"><div class="pl">salle</div><div id="gCount">ø0<small>sur 3</small></div><div class="mors">–·––·</div><div id="gymM"></div></div>
   <div class="pill" id="p2"><div class="pl">agenda</div><div id="calB"></div></div>
@@ -193,7 +176,6 @@ body{font-family:"Space Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;col
   <div id="b2"><div class="bt">imprimante</div><div id="bbP" class="lbl">…</div>
     <div id="bbNW"><span id="bbN">connexion…</span></div>
     <div id="bbE"><span id="bbE1"></span><span id="bbT"></span></div><div id="bbTr"><div id="bbF"></div></div></div>
-  <div id="b3"><div class="bt">météo</div><div id="wxIco"></div><div id="wxCond"></div></div>
 </div>
 <div id="hintFs">OK · Entrée : plein écran</div>
 <div id="alarme"><div><b>pièce<br>refroidie</b><span>tu peux la retirer du plateau</span></div></div>
@@ -1071,17 +1053,6 @@ var NS = "http://www.w3.org/2000/svg",
   R_GYM = 66,
   CX = 252,
   CY = 180;
-(function () {
-  // graduations du planétaire (60 minutes, 12 heures plus longues)
-  var s = "";
-  for (var k = 0; k < 60; k++) {
-    var a = k * Math.PI / 30,
-      r1 = k % 5 === 0 ? 172 : 180,
-      r2 = 188;
-    s += '<line x1="' + (300 + Math.sin(a) * r1).toFixed(1) + '" y1="' + (195 - Math.cos(a) * r1).toFixed(1) + '" x2="' + (300 + Math.sin(a) * r2).toFixed(1) + '" y2="' + (195 - Math.cos(a) * r2).toFixed(1) + '"/>';
-  }
-  $("orTicks").innerHTML = s;
-})();
 function arc(el, r, f) {
   var C = 2 * Math.PI * r;
   el.setAttribute("stroke-dasharray", (C * Math.max(0, Math.min(1, f))).toFixed(1) + " " + C.toFixed(1));
@@ -1110,21 +1081,20 @@ function majSemaine(d) {
     return '<div class="wb' + (x.toDateString() === j ? " now" : "") + (x < auj0 ? " past" : "") + '">' + N[i] + ' ' + pad(x.getDate()) + (salleJours[i] ? '<i></i>' : '') + '</div>';
   }).join("");
 }
+var JOURS_L = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"],
+  MOIS_LONG = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 function tick() {
   var d = new Date(),
     h = d.getHours(),
     m = d.getMinutes(),
-    s = d.getSeconds(),
-    hm = pad(h) + ":" + pad(m);
-  $("bigT").textContent = hm;
+    s = d.getSeconds();
+  $("bigT").textContent = pad(h) + ":" + pad(m);
   $("code").textContent = "ø" + pad(h) + "_" + pad(m) + "_" + pad(s);
-  $("stDate").textContent = JOURS[d.getDay()].toLowerCase() + " " + d.getDate() + " " + MOIS[d.getMonth()].toLowerCase();
+  $("bigD").textContent = JOURS_L[d.getDay()] + " " + d.getDate() + " " + MOIS_LONG[d.getMonth()];
   $("stWeek").textContent = numSemaine(d);
   $("stDay").textContent = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - new Date(d.getFullYear(), 0, 0)) / 864e5);
-  $("orH").setAttribute("transform", "rotate(" + ((h % 12 + m / 60) * 30).toFixed(2) + " 300 195)");
-  $("orM").setAttribute("transform", "rotate(" + ((m + s / 60) * 6).toFixed(2) + " 300 195)");
-  $("orS").setAttribute("transform", "rotate(" + s * 6 + " 300 195)");
   var f = (h * 3600 + m * 60 + s) / 86400;
+  $("dayF").style.width = (f * 100).toFixed(2) + "%";
   arc($("dJour"), R_JOUR, f);
   arc($("dSem"), R_SEM, ((d.getDay() + 6) % 7 + f) / 7);
   $("dTxt").textContent = Math.round(f * 100) + "%";
@@ -1197,9 +1167,9 @@ function renderWx(r) {
   var mx = dj ? Math.round(dj.temperature_2m_max[0]) : t,
     mn = dj ? Math.round(dj.temperature_2m_min[0]) : t,
     nom = (WXL[c] || "—").toLowerCase();
-  $("wxT3").innerHTML = '<span>' + t + 'º</span><span>' + mx + 'º</span><span>' + mn + 'º</span>';
-  $("wxSys").textContent = CFG.ville.toLowerCase() + " · " + nom;
-  $("wxCond").textContent = nom;
+  $("wxNow").textContent = t + "º";
+  $("wxHL").textContent = "max " + mx + "º · min " + mn + "º";
+  $("wxSys").textContent = "météo · " + CFG.ville.toLowerCase() + " · " + nom;
   $("wxIco").innerHTML = icone(c);
   var h = r.hourly,
     now = new Date();
@@ -1455,7 +1425,7 @@ function renderCal() {
     return a - b;
   });
   var html = "",
-    budget = 318;
+    budget = 322;
   var _iterator = _createForOfIteratorHelper(cles),
     _step;
   try {
@@ -1473,11 +1443,11 @@ function renderCal() {
       try {
         for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
           var e = _step2.value;
-          if (budget < 54) break;
+          if (budget < 62) break;
           var toute = e.e - e.s >= 864e5 - 36e5 && e.s.getHours() === 0 && e.s.getMinutes() === 0,
             enCours = e.s <= now;
           html += '<div class="ev' + (enCours && !toute ? " now" : "") + '"><span class="t">' + (toute ? "Journée" : enCours ? "En cours" : hm(e.s)) + '</span><span class="n">' + esc(e.n) + '</span></div>';
-          budget -= 54;
+          budget -= 62;
         }
       } catch (err) {
         _iterator2.e(err);
@@ -1501,10 +1471,10 @@ function renderRem() {
     return;
   }
   $("remL").textContent = "Rappels" + (rappels.length ? " · " + rappels.length : "");
-  var vus = rappels.slice(0, 5);
+  var vus = rappels.slice(0, 4);
   $("remB").innerHTML = rappels.length ? vus.map(function (r) {
     return '<div class="rm"><i></i><span>' + esc(r) + '</span></div>';
-  }).join("") + (rappels.length > 5 ? '<div class="more">+ ' + (rappels.length - 5) + ' autre' + (rappels.length - 5 > 1 ? "s" : "") + '</div>' : "") : '<div class="vide">Tout est fait.</div>';
+  }).join("") + (rappels.length > 4 ? '<div class="more">+ ' + (rappels.length - 4) + ' autre' + (rappels.length - 4 > 1 ? "s" : "") + '</div>' : "") : '<div class="vide">Tout est fait.</div>';
 }
 function loadRem() {
   return _loadRem.apply(this, arguments);
